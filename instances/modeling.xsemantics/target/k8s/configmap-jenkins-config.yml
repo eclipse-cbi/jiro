@@ -414,6 +414,8 @@ data:
                       key: "hudson.model.JDK$DescriptorImpl@openjdk-jdk17-latest"
                     - home: "/opt/public/common/java/openjdk/jdk-21_x64-latest"
                       key: "hudson.model.JDK$DescriptorImpl@openjdk-jdk21-latest"
+                    - home: "/opt/public/common/java/openjdk/jdk-25_x64-latest"
+                      key: "hudson.model.JDK$DescriptorImpl@openjdk-jdk25-latest"
                     - home: "/opt/public/common/apache-maven-latest"
                       key: "hudson.tasks.Maven$MavenInstallation$DescriptorImpl@apache-maven-latest"
               - watcher:
@@ -721,6 +723,8 @@ data:
             home: "/opt/tools/apache-maven/3-latest"
           - name: "apache-maven-4-latest"
             home: "/opt/tools/apache-maven/4-latest"
+          - name: "apache-maven-3.10.1"
+            home: "/opt/tools/apache-maven/3.10.1"
           - name: "apache-maven-3.10.0"
             home: "/opt/tools/apache-maven/3.10.0"
           - name: "apache-maven-3.9.16"
