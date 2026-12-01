@@ -21,7 +21,7 @@ jenkins:
           onlineAddresses: "releng@eclipse.org"
   - permanent:
       name: "metrics-vm2"
-      remoteFS: "/home/metrics"
+      remoteFS: "/data/workspace"
       labelString: "metrics-vm1"
       launcher:
         ssh:
@@ -33,7 +33,7 @@ jenkins:
               key: "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCzg9AZquKQEzThi7pyk2tMfQL/l7qQDWViRIE/u1UdUfOgiVI+L4mlRA9YoJjkTT0N/QKgoDCF6BhvZA/ST7NY="
       mode: EXCLUSIVE
       retentionStrategy: "always"
-      numExecutors: 2
+      numExecutors: 5
 
 security:
   gitHostKeyVerificationConfiguration:

@@ -2,7 +2,7 @@
   project+: {
     fullName: "automotive.openpass",
     displayName: "Eclipse openPASS",
-    resourcePacks: 13
+    resourcePacks: 23
   },
   jenkins+: {
     plugins+: [
@@ -11,8 +11,8 @@
       "conditional-buildstep",
     ],
   },
-  seLinuxLevel: "s0:c54,c4",
   storage: {
-    storageClassName: "managed-nfs-storage-barney-retain-policy",
-  }
+    storageClassName: "cephfs-new-retain",
+  },
+  seLinuxLevel: "s0:c54,c4",
 }

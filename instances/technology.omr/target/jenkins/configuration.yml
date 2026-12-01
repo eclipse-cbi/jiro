@@ -21,8 +21,15 @@ jenkins:
             permissions:
               - Overall/Administer
         - group:
+            name: authenticated
+            permissions:
+              - Overall/Read
+              - Job/Read
+        - group:
             name: common
             permissions:
+              - Overall/Read
+              - Job/Read
               - Job/ExtendedRead
         - group:
             name: technology.omr
@@ -60,11 +67,6 @@ jenkins:
               - Job/Build
               - Job/Cancel
               - Overall/SystemRead
-        - user:
-            name: anonymous
-            permissions:
-              - Overall/Read
-              - Job/Read
         - user:
             name: aswinkr77@gmail.com
             permissions:
@@ -111,9 +113,7 @@ jenkins:
               - Job/Build
               - Job/Cancel
   markupFormatter: rawHtml
-  crumbIssuer:
-    standard:
-      excludeClientIPFromCrumb: false
+  crumbIssuer: "standard"
   securityRealm:
     ldap:
       configurations:
@@ -140,7 +140,7 @@ jenkins:
             label: "basic basic-ubuntu"
             containers:
               - name: "jnlp"
-                image: docker.io/eclipsecbi/jiro-agent-basic-ubuntu:remoting-3283.v92c105e0f819
+                image: docker.io/eclipsecbi/jiro-agent-basic-ubuntu:remoting-3386.v353e57a_1b_ea_0
                 alwaysPullImage: true
                 livenessProbe:
                   failureThreshold: 0
@@ -184,12 +184,18 @@ jenkins:
               - emptyDirVolume:
                   memory: false
                   mountPath: "/home/jenkins/.m2/wrapper"
+              - emptyDirVolume:
+                  memory: false
+                  mountPath: "/home/jenkins/.m2/mvnd"
             workspaceVolume:
               emptyDirWorkspaceVolume:
                 memory: false
             yaml: |
               apiVersion: v1
               kind: Pod
+              metadata:
+                labels:
+                  logging.grafana.com/collect: "true"
               spec:
                 containers:
                 - name: jnlp
@@ -231,7 +237,7 @@ jenkins:
             label: "ubuntu-2204"
             containers:
               - name: "jnlp"
-                image: docker.io/eclipsecbi/jiro-agent-ubuntu-2204:remoting-3283.v92c105e0f819
+                image: docker.io/eclipsecbi/jiro-agent-ubuntu-2204:remoting-3386.v353e57a_1b_ea_0
                 alwaysPullImage: true
                 livenessProbe:
                   failureThreshold: 0
@@ -275,12 +281,18 @@ jenkins:
               - emptyDirVolume:
                   memory: false
                   mountPath: "/home/jenkins/.m2/wrapper"
+              - emptyDirVolume:
+                  memory: false
+                  mountPath: "/home/jenkins/.m2/mvnd"
             workspaceVolume:
               emptyDirWorkspaceVolume:
                 memory: false
             yaml: |
               apiVersion: v1
               kind: Pod
+              metadata:
+                labels:
+                  logging.grafana.com/collect: "true"
               spec:
                 containers:
                 - name: jnlp
@@ -322,7 +334,7 @@ jenkins:
             label: "ubuntu-latest ubuntu-2404 migration jipp-migration centos-7 centos-8 centos-latest"
             containers:
               - name: "jnlp"
-                image: docker.io/eclipsecbi/jiro-agent-ubuntu-2404:remoting-3283.v92c105e0f819
+                image: docker.io/eclipsecbi/jiro-agent-ubuntu-2404:remoting-3386.v353e57a_1b_ea_0
                 alwaysPullImage: true
                 livenessProbe:
                   failureThreshold: 0
@@ -366,12 +378,18 @@ jenkins:
               - emptyDirVolume:
                   memory: false
                   mountPath: "/home/jenkins/.m2/wrapper"
+              - emptyDirVolume:
+                  memory: false
+                  mountPath: "/home/jenkins/.m2/mvnd"
             workspaceVolume:
               emptyDirWorkspaceVolume:
                 memory: false
             yaml: |
               apiVersion: v1
               kind: Pod
+              metadata:
+                labels:
+                  logging.grafana.com/collect: "true"
               spec:
                 containers:
                 - name: jnlp
@@ -444,9 +462,145 @@ jenkins:
               manuallyProvidedKeyVerificationStrategy:
                 key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDcGbOosxEs22/aErWNqhJg7xKcO8i4giQPHGoDh13pWh44Lqk1inQGXhIFdmL/3JX7dKSNyHrgHF0L61hzunwa5i5X4Hh9RgvHmntw1mEQOr2qi+9yoRv2tuwrNNpkfVeQnOXVOD0UiuL2MaC1bo1+PZo5UD65QF51ptsYO5Qpf/kP9uhQu7ZA81mMQeY1MlhnUaMRSVJl1+7DYlPvt77Z4fFGPnA34fH2fqbIeyZCXt9SBWvltFi4e/6ekmi7BMDcvHqaQvMMHaKhEOZPwn2lQ1grIfs/3AkRIQE+z5uoiPWikAbtE7rNYSEKK5AY6A4YCvEm5pcULEQClbKIB/+N"
     - permanent:
+        name: "cent9-x86-1"
+        nodeDescription: "CentOS 9 Stream<br />OSU<br />x86-64<br />shared between openj9 & omr"
+        labelString: "Linux x86 compile:xlinux cgroup.v1 shared"
+        remoteFS: '/home/omr/'
+        numExecutors: 1
+        mode: EXCLUSIVE
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "140.211.167.16"
+            port: "22"
+            credentialsId: "omr-agents-ssh-rh7"
+            javaPath: ""
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL4xaSI23IXg+x89NOEanQizZJzLLq8/Z/bzozxPN4l0"
+    - permanent:
+        name: "ubu22-x86-1"
+        nodeDescription: "Ubuntu 22.04<br />OSU<br />x86-64<br />shared between openj9 & omr"
+        labelString: "Linux x86 compile:xlinux cgroup.v1 shared"
+        remoteFS: '/home/omr/'
+        numExecutors: 1
+        mode: EXCLUSIVE
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "140.211.167.234"
+            port: "22"
+            credentialsId: "omr-agents-ssh-rh7"
+            javaPath: ""
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFVk4Hfvfo7/tUQWkGZLCo1uoszOBNKwxUVVTtorw3qb"
+    - permanent:
+        name: "cent9-x86-4"
+        nodeDescription: "CentOS 9 Stream<br />OSU<br />x86-64<br />shared between openj9 & omr"
+        labelString: "Linux x86 compile:xlinux cgroup.v2 shared"
+        remoteFS: '/home/omr/'
+        numExecutors: 1
+        mode: EXCLUSIVE
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "140.211.167.236"
+            port: "22"
+            credentialsId: "omr-agents-ssh-rh7"
+            javaPath: ""
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPwDoveUXOm/3asvbUChIDmnaO86s0AhPeT4XopJYJBO"
+    - permanent:
+        name: "ubu24-x86-3"
+        nodeDescription: "Ubuntu 22.04<br />OSU<br />x86-64<br />shared between openj9 & omr"
+        labelString: "Linux x86 compile:xlinux cgroup.v2 shared"
+        remoteFS: '/home/omr/'
+        numExecutors: 1
+        mode: EXCLUSIVE
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "140.211.166.238"
+            port: "22"
+            credentialsId: "omr-agents-ssh-rh7"
+            javaPath: ""
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIByedZ1wKk2AjxiQct1kCK4Q7xhrvaZuITeXahgKhicV"
+    - permanent:
+        name: "cent9-aarch64-1"
+        nodeDescription: "CentOS 9 Stream<br />OSU<br />aarch64<br />shared between openj9 & omr"
+        labelString: "Linux aarch64 compile:alinux cgroup.v2 shared"
+        remoteFS: '/home/omr/'
+        numExecutors: 1
+        mode: EXCLUSIVE
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "140.211.169.39"
+            port: "22"
+            credentialsId: "omr-agents-ssh-rh7"
+            javaPath: ""
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOjGOSQEsh9TtjXm5suB9w2MFZNdA5KRtn3tayZNtBsZ"
+    - permanent:
+        name: "cent9-aarch64-2"
+        nodeDescription: "CentOS 9 Stream<br />OSU<br />aarch64<br />shared between openj9 & omr"
+        labelString: "Linux aarch64 compile:alinux cgroup.v1 shared"
+        remoteFS: '/home/omr/'
+        numExecutors: 1
+        mode: EXCLUSIVE
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "140.211.169.24"
+            port: "22"
+            credentialsId: "omr-agents-ssh-rh7"
+            javaPath: ""
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICgF9Qs8oKeaLJcN659DEX+ypWEnElwfXxfd5WhsBs6t"
+    - permanent:
+        name: "ubu24-aarch64-1"
+        nodeDescription: "Ubuntu 24.04<br />OSU<br />aarch64<br />shared between openj9 & omr"
+        labelString: "Linux aarch64 compile:alinux cgroup.v2 shared"
+        remoteFS: '/home/omr/'
+        numExecutors: 1
+        mode: EXCLUSIVE
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "140.211.167.75"
+            port: "22"
+            credentialsId: "omr-agents-ssh-rh7"
+            javaPath: ""
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAcHMa1wyJ4O7dy5qEvQP0kdcqV1HkzJiz9svVJ2nzri"
+    - permanent:
+        name: "ubu24-aarch64-2"
+        nodeDescription: "Ubuntu 24.04<br />OSU<br />aarch64<br />shared between openj9 & omr"
+        labelString: "Linux aarch64 compile:alinux cgroup.v1 shared"
+        remoteFS: '/home/omr/'
+        numExecutors: 1
+        mode: EXCLUSIVE
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "140.211.167.87"
+            port: "22"
+            credentialsId: "omr-agents-ssh-rh7"
+            javaPath: ""
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKczXOY0ANRrp8LwZnR/yh0+4Ez9QYG/7H9zP/KmRtfW"
+    - permanent:
         name: "mac15-x86-1"
         nodeDescription: "Macmini8,1 - 2018<br />Disk Space - 466 GB<br />CPU - 6-Core Intel Core i7<br />RAM - 16 GB<br />"
-        labelString: "OSX x86 UNB compile:xosx"
+        labelString: "OSX x86 UNB compile:xosx shared"
         remoteFS: '/Users/omr'
         numExecutors: 1
         mode: EXCLUSIVE
@@ -457,7 +611,7 @@ jenkins:
     - permanent:
         name: "mac15-x86-2"
         nodeDescription: "Macmini8,1 - 2018<br />Disk Space - 466 GB<br />CPU - 6-Core Intel Core i7<br />RAM - 16 GB<br />"
-        labelString: "OSX x86 UNB compile:xosx"
+        labelString: "OSX x86 UNB compile:xosx shared"
         remoteFS: '/Users/omr'
         numExecutors: 1
         mode: EXCLUSIVE
@@ -468,7 +622,7 @@ jenkins:
     - permanent:
         name: "mac15-aarch64-1"
         nodeDescription: "Macmini9,1 - 2020<br />Disk Space - 460 GB<br />CPU - 8 (4 performance and 4 efficiency) Cores<br />RAM - 16 GB<br />"
-        labelString: "OSX aarch64 UNB compile:amac"
+        labelString: "OSX aarch64 UNB compile:amac shared"
         remoteFS: '/Users/omr'
         numExecutors: 1
         mode: EXCLUSIVE
@@ -479,7 +633,7 @@ jenkins:
     - permanent:
         name: "mac15-aarch64-2"
         nodeDescription: "Macmini9,1 - 2020<br />Disk Space - 460 GB<br />CPU - 8 (4 performance and 4 efficiency) Cores<br />RAM - 16 GB<br />"
-        labelString: "OSX aarch64 UNB compile:amac"
+        labelString: "OSX aarch64 UNB compile:amac shared"
         remoteFS: '/Users/omr'
         numExecutors: 1
         mode: EXCLUSIVE
@@ -487,17 +641,6 @@ jenkins:
         launcher:
           command:
             command: "ssh -C -i /run/secrets/jenkins/ssh/id_rsa.omr jenkins@140.211.168.16 \"ssh -i ~/.ssh/id_rsa.aix omr@192.168.10.170 'wget -qO remoting.jar https://ci.eclipse.org/omr/jnlpJars/remoting.jar ; java  -jar remoting.jar'\""
-    - permanent:
-        name: "mac13-aarch64-08"
-        nodeDescription: "OSX aarch64"
-        labelString: "OSX aarch64 UNB compile:amac"
-        remoteFS: '/Users/omr'
-        numExecutors: 1
-        mode: EXCLUSIVE
-        retentionStrategy: "always"
-        launcher:
-          command:
-            command: "ssh -C -i /run/secrets/jenkins/ssh/id_rsa.omr jenkins@140.211.168.16 \"ssh -i ~/.ssh/id_rsa.aix omr@192.168.10.177 'wget -qO remoting.jar https://ci.eclipse.org/omr/jnlpJars/remoting.jar ; java -Xmx1g -Xdump:system:none -Xdump:heap:none -Xdump:java:none -Xdump:snap:none -Xdump:system:events=gpf+abort+traceassert+corruptcache -Xdump:java:events=gpf+user+abort+traceassert+corruptcache -Xdump:snap:events=gpf+abort+traceassert+corruptcache -jar remoting.jar'\""
     - permanent:
         name: "proxy"
         nodeDescription: "Used to connect to the UNB machines"
@@ -907,7 +1050,7 @@ jenkins:
             javaPath: ""
             sshHostKeyVerificationStrategy:
               manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDH8rDccX6sSEY+7w44UesVpzT/6NP1GEqMNMaPL4rDcweH/3ngzEJ1Nb802kwbPRtr0OSAtESJPCHCISgPi7IgzZNfPPIAwwBu1HQPtAZ4cK9Di7rfOvGXyED2zEOz/fAW8wGLU16VXXmJLcZ+eMwKsS8Gzzo5xb7RK9rEHv2LxWL9xS4CXCxpnJtcpfasrWyismdc/sW/IqP48+tTywRatjjFGz7o1aOfBgdeYy4vOCpEqdy+nvg3BUc0TnynhkXfo8ziKzAOWto4lGIeUxh751EW830atixZDPQLJl0fG8yji6Bn9bD2K7h7XowSujSAEOCYjL/MkEVH1598LyNKKVWSaZNCdHC2e09wRg8LDteNIekuH/chcEnhqBQuc/EuAUVORoO1fSv5WN27FxbPkdK3rISZy0eyuPbGtSIwyu3zcZ4cLjiw4HwcFOsP+cUEyFIkIC1+OWBCr4QrXWnrhIB/U3TSikLEThVOPNkzYNdHIieOxUK3bgYmnElqwds="
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ05jizv2K2DweTCsADD9hWWIpjjFKHxPFvyCGltC8Xz"
         nodeProperties:
           - envVars:
               env:
@@ -933,7 +1076,7 @@ jenkins:
             javaPath: ""
             sshHostKeyVerificationStrategy:
               manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDH8rDccX6sSEY+7w44UesVpzT/6NP1GEqMNMaPL4rDcweH/3ngzEJ1Nb802kwbPRtr0OSAtESJPCHCISgPi7IgzZNfPPIAwwBu1HQPtAZ4cK9Di7rfOvGXyED2zEOz/fAW8wGLU16VXXmJLcZ+eMwKsS8Gzzo5xb7RK9rEHv2LxWL9xS4CXCxpnJtcpfasrWyismdc/sW/IqP48+tTywRatjjFGz7o1aOfBgdeYy4vOCpEqdy+nvg3BUc0TnynhkXfo8ziKzAOWto4lGIeUxh751EW830atixZDPQLJl0fG8yji6Bn9bD2K7h7XowSujSAEOCYjL/MkEVH1598LyNKKVWSaZNCdHC2e09wRg8LDteNIekuH/chcEnhqBQuc/EuAUVORoO1fSv5WN27FxbPkdK3rISZy0eyuPbGtSIwyu3zcZ4cLjiw4HwcFOsP+cUEyFIkIC1+OWBCr4QrXWnrhIB/U3TSikLEThVOPNkzYNdHIieOxUK3bgYmnElqwds="
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ05jizv2K2DweTCsADD9hWWIpjjFKHxPFvyCGltC8Xz"
         nodeProperties:
           - envVars:
               env:
@@ -953,14 +1096,14 @@ jenkins:
         retentionStrategy: "always"
         launcher:
           ssh:
-            host: "172.30.206.102"
+            host: "172.30.206.101"
             port: "2024"
             credentialsId: "jenkins-riscv-ssh"
             javaPath: "/usr/bin/java"
             jvmOptions: ""
             sshHostKeyVerificationStrategy:
               manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3NfgRdVq3ANypyHdvsx1RgrfirQqIg44kyFWzYjcIl"
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGmercAHkQPActjTQK8HjMnWGOntVfd/rHNfJ2cj8x/G"
 security:
   apiToken:
     creationOfLegacyTokenEnabled: false
@@ -988,6 +1131,9 @@ security:
           [git.eclipse.org]:29418 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA8+KrFs55Aw6ATeoTxSIQOLiYBDALPZ4qN02mvB49a2
           [eclipse.gerrithub.io]:29418 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC1wudLWtuNHlf5/nz2eewG8B+iVWfuuQcu9eXj3aC8B
 appearance:
+  loginTheme:
+    header: "<p style=\"font-size: 110%\">Please use your <span style=\"font-weight: bold\">Eclipse.org-account email address</span> as the username!</p>"
+    useDefaultTheme: true
   simpleTheme:
     elements:
       - cssUrl:
@@ -1014,16 +1160,16 @@ unclassified:
   buildDiscarders:
     configuredBuildDiscarders:
       - "jobBuildDiscarder"
-      - simpleBuildDiscarder:
+      - defaultBuildDiscarder:
           discarder:
             logRotator:
               artifactNumToKeepStr: "5"
               numToKeepStr: "128"
-  diskUsageProjectActionFactory:
-    checkWorkspaceOnAgent: false
-    historyLength: 5
-    showGraph: false
-    timeoutWorkspace: 5
+              #  diskUsageProjectActionFactory:
+              #    checkWorkspaceOnAgent: false
+              #    historyLength: 5
+              #    showGraph: false
+              #    timeoutWorkspace: 5
   sonarGlobalConfiguration:
     buildWrapperEnabled: true
     installations:
@@ -1038,14 +1184,13 @@ unclassified:
         apiUrl: "https://api.github.com"
         credentialsId: "github-bot-token"
         manageHooks: false
-    hookSecretConfigs:
-      - credentialsId: "github-webhook-secret"
+    hookSecretConfigs: []
     hookUrl: "https://ci.eclipse.org/omr/github-webhook/"
   scmGit:
     createAccountBasedOnEmail: true
     useExistingAccountWithSameEmail: true
   jobConfigHistory:
-    excludePattern: "queue\\.xml|nodeMonitors\\.xml|UpdateCenter\\.xml|global-build-stats|LockableResourcesManager\\.xml|MilestoneStep\\.xml|hudson.plugins.xvnc.Xvnc\\.xml"
+    excludePattern: "queue\\.xml|nodeMonitors\\.xml|UpdateCenter\\.xml|global-build-stats|LockableResourcesManager\\.xml|MilestoneStep\\.xml|cloudbees-disk-usage-simple\\.xml|hudson.plugins.xvnc.Xvnc\\.xml"
     maxDaysToKeepEntries: "60"
     maxEntriesPerPage: "12"
     maxHistoryEntries: "500"
@@ -1096,6 +1241,12 @@ tool:
         home: "/opt/tools/java/openjdk/latest"
       - name: "openjdk-ea-latest"
         home: "/opt/tools/java/openjdk/ea-latest"
+      - name: "openjdk-jdk28-latest"
+        home: "/opt/tools/java/openjdk/jdk-28/latest"
+      - name: "openjdk-jdk27-latest"
+        home: "/opt/tools/java/openjdk/jdk-27/latest"
+      - name: "openjdk-jdk26-latest"
+        home: "/opt/tools/java/openjdk/jdk-26/latest"
       - name: "openjdk-jdk25-latest"
         home: "/opt/tools/java/openjdk/jdk-25/latest"
       - name: "openjdk-jdk24-latest"
@@ -1176,6 +1327,10 @@ tool:
         home: "/opt/tools/java/adoptopenjdk/openj9-jdk-8/latest"
       - name: "temurin-latest"
         home: "/opt/tools/java/temurin/latest"
+      - name: "temurin-jdk25-latest"
+        home: "/opt/tools/java/temurin/jdk-25/latest"
+      - name: "temurin-jdk24-latest"
+        home: "/opt/tools/java/temurin/jdk-24/latest"
       - name: "temurin-jdk23-latest"
         home: "/opt/tools/java/temurin/jdk-23/latest"
       - name: "temurin-jdk22-latest"
@@ -1204,6 +1359,14 @@ tool:
         home: "/opt/tools/java/ibm/latest"
       - name: "semeru-latest"
         home: "/opt/tools/java/semeru/latest"
+      - name: "semeru-jdk25-latest"
+        home: "/opt/tools/java/semeru/jdk-25/latest"
+      - name: "semeru-jdk24-latest"
+        home: "/opt/tools/java/semeru/jdk-24/latest"
+      - name: "semeru-jdk23-latest"
+        home: "/opt/tools/java/semeru/jdk-23/latest"
+      - name: "semeru-jdk22-latest"
+        home: "/opt/tools/java/semeru/jdk-22/latest"
       - name: "semeru-jdk21-latest"
         home: "/opt/tools/java/semeru/jdk-21/latest"
       - name: "semeru-jdk20-latest"
@@ -1221,16 +1384,35 @@ tool:
   ant:
     installations:
       - name: "apache-ant-latest"
-        home: ""
         properties:
           - installSource:
               installers:
-                - antFromApache:
-                    id: "1.10.15"
+                - zip:
+                    subdir: "apache-ant-1.10.18"
+                    url: "https://download.eclipse.org/cbi/build-tools/apache-ant-1.10.18-bin.tar.gz"
   maven:
     installations:
+      - name: "maven-daemon"
+        properties:
+          - installSource:
+              installers:
+                - zip:
+                    subdir: "maven-mvnd-1.0.6-linux-amd64"
+                    url: "https://download.eclipse.org/cbi/build-tools/maven-mvnd-1.0.6-linux-amd64.tar.gz"
       - name: "apache-maven-latest"
         home: "/opt/tools/apache-maven/latest"
+      - name: "apache-maven-3-latest"
+        home: "/opt/tools/apache-maven/3-latest"
+      - name: "apache-maven-4-latest"
+        home: "/opt/tools/apache-maven/4-latest"
+      - name: "apache-maven-3.10.0"
+        home: "/opt/tools/apache-maven/3.10.0"
+      - name: "apache-maven-3.9.16"
+        home: "/opt/tools/apache-maven/3.9.16"
+      - name: "apache-maven-3.9.12"
+        home: "/opt/tools/apache-maven/3.9.12"
+      - name: "apache-maven-3.9.11"
+        home: "/opt/tools/apache-maven/3.9.11"
       - name: "apache-maven-3.9.9"
         home: "/opt/tools/apache-maven/3.9.9"
       - name: "apache-maven-3.9.6"
@@ -1245,28 +1427,6 @@ tool:
         home: "/opt/tools/apache-maven/3.9.1"
       - name: "apache-maven-3.9.0"
         home: "/opt/tools/apache-maven/3.9.0"
-      - name: "apache-maven-3.8.6"
-        home: "/opt/tools/apache-maven/3.8.6"
-      - name: "apache-maven-3.8.5"
-        home: "/opt/tools/apache-maven/3.8.5"
-      - name: "apache-maven-3.8.4"
-        home: "/opt/tools/apache-maven/3.8.4"
-      - name: "apache-maven-3.8.3"
-        home: "/opt/tools/apache-maven/3.8.3"
-      - name: "apache-maven-3.8.2"
-        home: "/opt/tools/apache-maven/3.8.2"
-      - name: "apache-maven-3.8.1"
-        home: "/opt/tools/apache-maven/3.8.1"
-      - name: "apache-maven-3.6.3"
-        home: "/opt/tools/apache-maven/3.6.3"
-      - name: "apache-maven-3.6.0"
-        home: "/opt/tools/apache-maven/3.6.0"
-      - name: "apache-maven-3.5.4"
-        home: "/opt/tools/apache-maven/3.5.4"
-      - name: "apache-maven-3.3.9"
-        home: "/opt/tools/apache-maven/3.3.9"
-      - name: "apache-maven-3.2.5"
-        home: "/opt/tools/apache-maven/3.2.5"
   git:
     installations:
       - name: "Default"

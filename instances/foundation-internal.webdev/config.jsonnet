@@ -13,11 +13,12 @@ local permissionsTemplates = import '../../templates/permissions.libsonnet';
   jenkins+: {
     staticAgentCount: 8, // fake higher number of staticAgent to increase controller's resources
     permissions+:
-      // https://gitlab.eclipse.org/eclipsefdn/infrazilla/-/issues/1056
-      permissionsTemplates.user("anonymous", ["Overall/Read", "Job/Discover"]) +
-      permissionsTemplates.group("admins", ["Overall/Administer"]) +
       // https://gitlab.eclipse.org/eclipsefdn/infrazilla/-/issues/1571#note_1985722
-      permissionsTemplates.user("martin.lowe@eclipse-foundation.org", ["Credentials/Create", "Credentials/Update"])
+      permissionsTemplates.user("martin.lowe@eclipse-foundation.org", ["Credentials/Create", "Credentials/Update"]) +
+      // https://github.com/eclipsefdn-ai-registry/ai-registry-core/issues/41#issuecomment-4799184356
+      permissionsTemplates.user("jhelming@eclipsesource.com", ["Overall/Read"]) +
+      // https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/work_items/7692
+      permissionsTemplates.user("ai-registry-trigger-bot@eclipse.org", ["Overall/Read", "Agent/Build"])
     ,
     plugins+: [
       "disable-failed-job",
@@ -37,11 +38,11 @@ local permissionsTemplates = import '../../templates/permissions.libsonnet';
       namespace: "foundation-internal-webdev"
     }
   },
-  develocity+: {
-    generate: true,
-  },
   secrets+: {
     "gerrit-trigger-plugin": {},
+  },
+  storage: {
+    storageClassName: "cephfs-new-retain",
   },
   seLinuxLevel: "s0:c28,c2",
 }

@@ -38,10 +38,27 @@ if [[ -z "${PROJECT_NAME}" ]]; then
  exit 1
 fi
 
-FILE_SERVER="$("${SCRIPT_FOLDER}/../utils/local_config.sh" "get_var" "server" "file_server")"
-FILE_SERVER_USER="$("${SCRIPT_FOLDER}/../utils/local_config.sh" "get_var" "user" "file_server")"
-FILE_SERVER_PW="$("${SCRIPT_FOLDER}/../utils/local_config.sh" "get_var" "pw" "file_server")"
-FILE_SERVER_PW_ROOT="$("${SCRIPT_FOLDER}/../utils/local_config.sh" "get_var" "pw_root" "file_server")"
+BW_SECRET="$("${CI_ADMIN_ROOT}/bitwarden/get_bw_secrets.sh" "ci-admin_file-server")"
+
+get_secret_field() {
+  local field_name="${1:-}"
+  local field_value
+  field_value="$(jq -r '.[].fields[] | select(.name=="'"${field_name}"'").value' <<< "${BW_SECRET}")"
+
+  if [[ -z "${field_value}" ]]; then
+    >&2 echo "INFO: ${field_name} is empty."
+    exit 1
+  else
+    echo "${field_value}"
+  fi
+}
+
+FILE_SERVER="$(get_secret_field "server")"
+FILE_SERVER_USER="$(get_secret_field "login_user")"
+FILE_SERVER_PW="$(get_secret_field "login_pw")"
+FILE_SERVER_PW_ROOT="$(jq -r '.[].login.password' <<< "${BW_SECRET}")" #FIXME
+
+CBI_PASS_DIR="$("${SCRIPT_FOLDER}/../utils/local_config.sh" "password-store.cbi-dir")"
 
 create_retire_script() {
   local backup_file_name="${BACKUP_FILE_NAME}"
@@ -54,9 +71,9 @@ create_retire_script() {
 #!/usr/bin/env bash
 rm -rf "${jenkins_home}/backup"
 mkdir -p "${jenkins_home}/backup"
-pushd "${jenkins_home}/plugins"
+pushd "${jenkins_home}/plugins" > /dev/null
 find . -type f -name '*.jpi' > "${jenkins_home}/plugins/plugins.lst"
-popd
+popd > /dev/null
 tar -czf "${jenkins_home}/backup/${backup_file_name}"\
  --exclude='*/backup'\
  --exclude='*/war'\
@@ -173,12 +190,122 @@ delete_project() {
   rm -rf "../instances/${PROJECT_NAME}"
 }
 
+#git_commit_push() {
+  #TODO: add method
+#}
+
+commit_jiro_changes() {
+  local JIRO_DEFAULT_BRANCH="master"
+  echo
+  echo "Commiting jiro changes..."
+  # TODO: make sure that the git index is empty
+  # TODO: deal with case where files have already been added
+  git add "../instances/${PROJECT_NAME}"
+  #TODO: diff index
+  if git diff --staged --exit-code > /dev/null; then
+    echo "INFO: Found no differences, skipping commit..."
+    return
+  else
+    #TODO: diff index
+    git diff --staged --compact-summary
+  fi
+  read -rsp $'Press enter to continue or CTRL-C to stop the script...\n'
+  echo
+  git commit -m "Retire ${PROJECT_NAME}"
+  git log -1
+  read -rsp $'Press enter to continue or CTRL-C to stop the script...\n'
+  git push origin "${JIRO_DEFAULT_BRANCH}"
+}
+
+delete_pass_credentials() {
+  local CBI_PASS_DEFAULT_BRANCH="master"
+  # TODO: make sure that the git index is empty
+  # TODO: pull before push
+  pushd "${CBI_PASS_DIR}" > /dev/null
+    git rm -r "${CBI_PASS_DIR}/bots/${PROJECT_NAME}"
+    if git diff --staged --exit-code > /dev/null; then
+      echo "INFO: Found no differences, skipping commit..."
+      popd > /dev/null
+      return
+    else
+      #TODO: diff index
+      git diff --staged --compact-summary
+    fi
+    read -rsp $'Press enter to continue or CTRL-C to stop the script...\n'
+    echo
+    git commit -m "Retire ${PROJECT_NAME}"
+    git log -1
+    read -rsp $'Press enter to continue or CTRL-C to stop the script...\n'
+    git push origin "${CBI_PASS_DEFAULT_BRANCH}"
+  popd > /dev/null
+}
+
+update_list_of_jipps() {
+  echo "Updating the list of JIPPs on ci.eclipse.org..."
+  local ci_dashboard_folder="${SCRIPT_FOLDER}/../../ci.eclipse.org-dashboard"
+  #check if ci.eclipse.org-dashboard repo is available
+  if [[ ! -d "${ci_dashboard_folder}" ]]; then
+    echo "ci.eclipse.org-dashboard git repo not found! It is expected to exist here: ${ci_dashboard_folder}"
+    echo "Clone the ci.eclipse.org-dashboard git repo and try again!"
+    #TODO: offer checkout
+    return
+  fi
+  pushd "${ci_dashboard_folder}" > /dev/null
+    ./build_site.sh
+    echo "TODO: Commit and push changes in ${ci_dashboard_folder}"
+    #git_commit_push "${ci_dashboard_folder}"
+  popd > /dev/null
+  # double-check that the list was updated
+}
+
+update_prometheus_scrape_targets() {
+  local prometheus_folder="${SCRIPT_FOLDER}/../../prometheus"
+  #check if prometheus repo is available
+  if [[ ! -d "${prometheus_folder}" ]]; then
+    echo "prometheus git repo not found! It is expected to exist here: ${prometheus_folder}"
+    echo "Clone the prometheus git repo and try again!"
+    #TODO: offer checkout
+    return
+  fi
+  pushd "${prometheus_folder}" > /dev/null
+    ./fix_jenkins_targets.sh
+    echo "TODO: Commit and push changes in ${prometheus_folder}"
+    #git_commit_push "${prometheus_folder}"
+  popd > /dev/null
+}
+
+check_ssh_agent() {
+  # Taken from https://stackoverflow.com/a/48509425
+  # Ensure agent is running
+  ssh-add -l &>/dev/null || true
+  if [ "$?" == 2 ]; then
+    # Could not open a connection to your authentication agent.
+
+    # Load stored agent connection info.
+    test -r ~/.ssh-agent && \
+      eval "$(<~/.ssh-agent)" >/dev/null
+
+    ssh-add -l &>/dev/null || true
+    if [ "$?" == 2 ]; then
+      # Start agent and store agent connection info.
+      (umask 066; ssh-agent > ~/.ssh-agent)
+      eval "$(<~/.ssh-agent)" >/dev/null
+    fi
+  fi
+
+  # Load identities
+  ssh-add -l &>/dev/null || true
+  if [ "$?" == 1 ]; then
+     # The agent has no identities.
+     # Time to add one.
+     ssh-add -t 4h
+  fi
+}
 
 # Main
 
 #TODO: check if namespace & jiro dir still exist
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_rsa
+check_ssh_agent
 
 _question_action "collect the backup" collect_backup
 
@@ -186,9 +313,15 @@ _question_action "copy the backup to the archive" copy_backup_to_archive
 
 _question_action "delete the ${PROJECT_NAME} project on the cluster and in Jiro" delete_project
 
+_question_action "commit and push the changes to the Jiro repo" commit_jiro_changes
+
+_question_action "delete credentials from pass" delete_pass_credentials
+
+_question_action "update list of JIPPs on ci.eclipse.org" update_list_of_jipps
+
+_question_action "update prometheus scrape targets" update_prometheus_scrape_targets
+
+
 echo
 echo "TODO:"
-echo "- commit and push changes to jiro repo"
-echo "- comment on issue"
-echo "- remove credentials from pass"
-echo "- update ci.eclipse.org dashboard"
+echo "- comment on HelpDesk issue"

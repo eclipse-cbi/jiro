@@ -1,7 +1,10 @@
 # GENERATED FILE - DO NOT EDIT
 basic-branch-build-strategies
+build-with-parameters
 cloudbees-disk-usage-simple
 cloudbees-jenkins-advisor
+copyartifact
+declarative-pipeline-migration-assistant
 docker-workflow
 embeddable-build-status
 favorite
@@ -14,8 +17,9 @@ mail-watcher-plugin
 mask-passwords
 metrics
 minio
-nexus-jenkins-plugin
 pubsub-light
+secret-guard
 slack
 sse-gateway
+thinBackup
 trilead-api

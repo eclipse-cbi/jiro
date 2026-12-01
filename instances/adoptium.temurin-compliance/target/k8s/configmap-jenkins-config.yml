@@ -14,8 +14,8 @@ metadata:
     org.eclipse.cbi.jiro/project.fullName: "adoptium.temurin-compliance"
     org.eclipse.cbi.jiro/kind: "master"
   annotations:
-    org.eclipse.cbi.jiro/jenkins.version: "2.462.3"
-    org.eclipse.cbi.jiro/jenkins.actualVersion: "2.462.3"
+    org.eclipse.cbi.jiro/jenkins.version: "latest"
+    org.eclipse.cbi.jiro/jenkins.actualVersion: "2.580.2"
     org.eclipse.cbi.jiro/kubernetes.master.namespace: "temurin-compliance"
   namespace: "temurin-compliance"
   name: jenkins-config
@@ -76,9 +76,7 @@ data:
                   - Job/Build
                   - Agent/Build
       markupFormatter: rawHtml
-      crumbIssuer:
-        standard:
-          excludeClientIPFromCrumb: false
+      crumbIssuer: "standard"
       securityRealm:
         ldap:
           configurations:
@@ -105,7 +103,7 @@ data:
                 label: "basic basic-ubuntu"
                 containers:
                   - name: "jnlp"
-                    image: docker.io/eclipsecbi/jiro-agent-basic-ubuntu:remoting-3248.3250.v3277a_8e88c9b_
+                    image: docker.io/eclipsecbi/jiro-agent-basic-ubuntu:remoting-3386.v353e57a_1b_ea_0
                     alwaysPullImage: true
                     livenessProbe:
                       failureThreshold: 0
@@ -149,12 +147,18 @@ data:
                   - emptyDirVolume:
                       memory: false
                       mountPath: "/home/jenkins/.m2/wrapper"
+                  - emptyDirVolume:
+                      memory: false
+                      mountPath: "/home/jenkins/.m2/mvnd"
                 workspaceVolume:
                   emptyDirWorkspaceVolume:
                     memory: false
                 yaml: |
                   apiVersion: v1
                   kind: Pod
+                  metadata:
+                    labels:
+                      logging.grafana.com/collect: "true"
                   spec:
                     containers:
                     - name: jnlp
@@ -196,7 +200,7 @@ data:
                 label: "ubuntu-2204"
                 containers:
                   - name: "jnlp"
-                    image: docker.io/eclipsecbi/jiro-agent-ubuntu-2204:remoting-3248.3250.v3277a_8e88c9b_
+                    image: docker.io/eclipsecbi/jiro-agent-ubuntu-2204:remoting-3386.v353e57a_1b_ea_0
                     alwaysPullImage: true
                     livenessProbe:
                       failureThreshold: 0
@@ -240,12 +244,18 @@ data:
                   - emptyDirVolume:
                       memory: false
                       mountPath: "/home/jenkins/.m2/wrapper"
+                  - emptyDirVolume:
+                      memory: false
+                      mountPath: "/home/jenkins/.m2/mvnd"
                 workspaceVolume:
                   emptyDirWorkspaceVolume:
                     memory: false
                 yaml: |
                   apiVersion: v1
                   kind: Pod
+                  metadata:
+                    labels:
+                      logging.grafana.com/collect: "true"
                   spec:
                     containers:
                     - name: jnlp
@@ -287,7 +297,7 @@ data:
                 label: "ubuntu-latest ubuntu-2404 migration jipp-migration centos-7 centos-8 centos-latest"
                 containers:
                   - name: "jnlp"
-                    image: docker.io/eclipsecbi/jiro-agent-ubuntu-2404:remoting-3248.3250.v3277a_8e88c9b_
+                    image: docker.io/eclipsecbi/jiro-agent-ubuntu-2404:remoting-3386.v353e57a_1b_ea_0
                     alwaysPullImage: true
                     livenessProbe:
                       failureThreshold: 0
@@ -331,12 +341,18 @@ data:
                   - emptyDirVolume:
                       memory: false
                       mountPath: "/home/jenkins/.m2/wrapper"
+                  - emptyDirVolume:
+                      memory: false
+                      mountPath: "/home/jenkins/.m2/mvnd"
                 workspaceVolume:
                   emptyDirWorkspaceVolume:
                     memory: false
                 yaml: |
                   apiVersion: v1
                   kind: Pod
+                  metadata:
+                    labels:
+                      logging.grafana.com/collect: "true"
                   spec:
                     containers:
                     - name: jnlp
@@ -387,7 +403,7 @@ data:
                 host: "148.100.74.16"
                 port: "22"
                 credentialsId: "jenkins-jck-ssh"
-                javaPath: "/usr/lib/jvm/jdk-11/bin/java"
+                javaPath: "/usr/lib/jvm/java-1.21.0-openjdk-s390x/bin/java"
                 jvmOptions: "-Xmx512m -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
@@ -405,7 +421,7 @@ data:
                 host: "148.100.75.241"
                 port: "22"
                 credentialsId: "jenkins-jck-ssh"
-                javaPath: "/usr/lib/jvm/jdk-11/bin/java"
+                javaPath: "/usr/lib/jvm/java-1.21.0-openjdk-s390x/bin/java"
                 jvmOptions: "-Xmx512m -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
@@ -447,8 +463,8 @@ data:
                   manuallyProvidedKeyVerificationStrategy:
                     key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDvBEvC1lJPR/OaXlaQ1l+4l4x5k+jBUf8IgifDXsvtEgc2+6kJ2vE/BgLbJbbe+ZDEy0/koNxeTAoFgzQTtZztn7bJNTyGPVFIBjCnvH7+jb+vu1I4TvEkQycpO+Wf7NdC2FpPplxPkvgZmRq5Pu21DkC6MGk72ljjXuAQ8BqLKb8v/tQxhU9yRWsmF34Uwf0+n1R9oimLAmUyrJpGviqHLxkubaREqgDNbz7lUfXLylssIH9jsh/l1HZp1GUxo8CcL+YUxj4o2LGaJlYVn79rH7RcjQy2yD/aCHVOlf7NDQ9CJf+P530IlOcsiBhRRyU0zSAd2WHQ0yykNmcfRiSjj3rqg3125dKY6YnhQkmDJCpUUKe6bg60N4MzZmltZdM6FONSpADrDVsvuiqsVrrcgdw61C4U7IPHKWqQo5KilhYH9BmB+LbmE/BkjbV9Z1Qfq1yklgIydpCY0uWQ621M9KHWdbRP/HrrMsgExmY19PfmICGzuMGKf7V3bXNF4Jc="
         - permanent:
-            name: "jck-equinix-ubuntu2004-aarch64-1"
-            nodeDescription: "Altra system loaned for TCK work from Equinix"
+            name: "tck-osuosl-ubuntu2404-aarch64-1"
+            nodeDescription: "Oregon State University Open Source Lab instance 8GB/4VCPU"
             labelString: "ci.role.test hw.arch.aarch64 sw.os.linux sw.tool.docker"
             remoteFS: '/home/jenkins'
             numExecutors: 1
@@ -456,44 +472,32 @@ data:
             retentionStrategy: "always"
             launcher:
               ssh:
-                host: "139.178.86.125"
+                host: "140.211.169.28"
                 port: "22"
                 credentialsId: "jenkins-jck-ssh"
                 javaPath: ""
                 jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
-                    key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDZfmr8Aqu+/0UcWgKvdB77F9pqgxTfUgq6TBd96w3p57SOEKPR2WafpZiUagn6QNbzV7m3QHIRN4rqFtLzQwd0MWi54qTorWxmSbVc02WqVvDPL7r2jNH8p5E+TcPQwSBvbeY3sBSujwWFLnXXhZLJIv52SVjacX53eLnPrJkmDrYGzySUHT0v1SoeNVebTYyUGIKmpo035ImcgMW8bDCoGoDywHB4NQFKytZdL65sVwwvlkCn7HM5vXxdOFOxDKWs9g60HB7qA6/DHvGLvO+WiZoqmOQWfxesCt2Tusy9ehVRhxYlNE6Kc6kD+OS14nXEAUPNnSmrptFriQdgJI+ykHXEkg1EZp1lLq9iWdQDg42yi08Sz9ImGVDEcdl1MOMc7iDbdIwT0I1i8/R6Q/y5ZN827FGygIyGIsnIf/BOQh23y1ESCtH/c49tfBXmOCCBHBD8wAbtH73ba9yuJTYT3hWo218nmEIHa2w5Lc08DX5JHnwUM6X/MU3tsc1TRrU="
+                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILUq6Ci9owJmRZNTp7MGanSN4qK63Dnroyr+IA8Aoiqe"
         - permanent:
-            name: "jck-siteox-solaris10u11-sparcv9-1"
-            nodeDescription: "Solaris Sparc system hosted at SiteOx"
-            labelString: "ci.role.test hw.arch.sparcv9 sw.os.sunos"
-            remoteFS: '/export/home/jenkins'
+            name: "tck-osuosl-ubuntu2404-aarch64-2"
+            nodeDescription: "Oregon State University Open Source Lab instance 8GB/4VCPU"
+            labelString: "ci.role.test sw.os.linux sw.tool.docker"
+            remoteFS: '/home/jenkins'
             numExecutors: 1
             mode: EXCLUSIVE
             retentionStrategy: "always"
             launcher:
               ssh:
-                host: "cloud.siteox.com"
-                port: "21222"
+                host: "140.211.169.22"
+                port: "22"
                 credentialsId: "jenkins-jck-ssh"
-                javaPath: "/usr/lib/jvm/jdk11/bin/java"
+                javaPath: ""
                 jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
-                prefixStartSlaveCmd: "export LD_PRELOAD_64=/usr/lib/jvm/fallocate.so && export PATH=/usr/local/bin:$PATH &&"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
-                    key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDCU7ijnBvaekFhtL7JvJgshdnBjelP6KacCQVcgq4qYALHY7z6lEeXONiTrByc0bgv5ZiCJA5xlyAOYAKJoQCBuSy//eeQPw9EfnufAvQja3+40JZVxXQl4XzyiV+Hm74SugUJ+S5XY8leJ+tieNqEBl7HFr+viKYa/pyfxdHO51n9XGheZZMuT3cu7YoWqVZ2g34gFVgS4nOBQM+u8/8RntWt6+ZAQXyVGCXapl/UUFjGwlwtuBtaHiOnlOg2z/HyqdThlZTkuNcaJ14owLguNTPGSnnfgKgFLuE4Ki6vVcckrJixnlc4C4olf0oHQqv7xiIwLUfBR71QXMVEctlt"
-            nodeProperties:
-              - toolLocation:
-                  locations:
-                    - home: "/usr/local/bin/git"
-                      key: "hudson.plugins.git.GitTool$DescriptorImpl@Default"
-              - envVars:
-                  env:
-                    - key: "PATH"
-                      value: "/usr/local/bin:/opt/csw/bin:/usr/bin:/bin:/usr/sbin"
-                    - key: "GIT_SSH"
-                      value: "/opt/csw/bin/ssh"
+                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAUNq0ufuxPWnsYv7JYGgaUJTwdWqH509xGZ1eZHLJIT"
         - permanent:
             name: "gn324-macos11-x64"
             labelString: "ci.role.test hw.arch.x86 sw.os.osx sw.os.osx.11"
@@ -576,11 +580,11 @@ data:
             retentionStrategy: "always"
             launcher:
               ssh:
-                host: "76.191.119.116"
-                port: "22"
+                host: "141.95.104.111"
+                port: "2221"
                 credentialsId: "jenkins-jck-ssh"
-                javaPath: "/usr/jdk-11.0.17+8/bin/java"
-                jvmOptions: "-Xmx1g -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
+                javaPath: "/usr/jdk-21.0.11+10/bin/java"
+                jvmOptions: "-Xmx2g -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
                     key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQChUHeepF+GU5QCh6Q3JiPZYZ8pAJ7yH9IaiT0FEHYB7d5GGyDYTT+XAcGg+DKcdyrwkV6IEFr8NFEIAXhr7Nr/hia5/gY+12kZvQT1HCj1EYbb80AJOQm/PqPlxBH96ThwlI3QCoNLkWz454QJxhMPscpkUr2umg8L3l0x09XjjLZqk+DIvEntL2ZEvoG7WyEOzc+FG3QA8XTLh3Q+OtLcQP+fsrLyvYXEeE3dMWzoTU+nsxG0HD40wMy+go07odciLu79GT+DU79I9fYf14gNN/ulWfe6L5aP44ejPUpoWfpVbJl00bvWX2XKiNc63Z+wCobAvA93F6Am2gHySYrh"
@@ -594,11 +598,11 @@ data:
             retentionStrategy: "always"
             launcher:
               ssh:
-                host: "76.191.119.200"
-                port: "22"
+                host: "141.95.104.111"
+                port: "2222"
                 credentialsId: "jenkins-jck-ssh"
-                javaPath: "/usr/jdk-11.0.23+9/bin/java"
-                jvmOptions: "-Xmx1g -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
+                javaPath: "/usr/jdk-21.0.11+10/bin/java"
+                jvmOptions: "-Xmx2g -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
                     key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQChUHeepF+GU5QCh6Q3JiPZYZ8pAJ7yH9IaiT0FEHYB7d5GGyDYTT+XAcGg+DKcdyrwkV6IEFr8NFEIAXhr7Nr/hia5/gY+12kZvQT1HCj1EYbb80AJOQm/PqPlxBH96ThwlI3QCoNLkWz454QJxhMPscpkUr2umg8L3l0x09XjjLZqk+DIvEntL2ZEvoG7WyEOzc+FG3QA8XTLh3Q+OtLcQP+fsrLyvYXEeE3dMWzoTU+nsxG0HD40wMy+go07odciLu79GT+DU79I9fYf14gNN/ulWfe6L5aP44ejPUpoWfpVbJl00bvWX2XKiNc63Z+wCobAvA93F6Am2gHySYrh"
@@ -612,11 +616,11 @@ data:
             retentionStrategy: "always"
             launcher:
               ssh:
-                host: "76.191.119.132"
-                port: "22"
+                host: "141.95.104.111"
+                port: "2223"
                 credentialsId: "jenkins-jck-ssh"
-                javaPath: "/usr/jdk-11.0.23+9/bin/java"
-                jvmOptions: "-Xmx1g -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
+                javaPath: "/usr/jdk-21.0.11+10/bin/java"
+                jvmOptions: "-Xmx2g -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
                     key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQChUHeepF+GU5QCh6Q3JiPZYZ8pAJ7yH9IaiT0FEHYB7d5GGyDYTT+XAcGg+DKcdyrwkV6IEFr8NFEIAXhr7Nr/hia5/gY+12kZvQT1HCj1EYbb80AJOQm/PqPlxBH96ThwlI3QCoNLkWz454QJxhMPscpkUr2umg8L3l0x09XjjLZqk+DIvEntL2ZEvoG7WyEOzc+FG3QA8XTLh3Q+OtLcQP+fsrLyvYXEeE3dMWzoTU+nsxG0HD40wMy+go07odciLu79GT+DU79I9fYf14gNN/ulWfe6L5aP44ejPUpoWfpVbJl00bvWX2XKiNc63Z+wCobAvA93F6Am2gHySYrh"
@@ -669,14 +673,13 @@ data:
                 host: "ssh.temurin.hostedpi.com"
                 port: "5378"
                 credentialsId: "jenkins-jck-ssh"
-                javaPath: "/usr/lib/jvm/jdk-11/bin/java"
                 jvmOptions: "-Xmx512m -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
                     key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDKhRM5aejXDVO4p5SH49g7oz+za5TBVO6ZujHWx/IvY1XorayXUIO7Ke66Kb/Ju7XOaYXZtujiHTgwmQAK2AL4Rp/uyUQ4La/cnHysgN1FI3l53IYPwkrViJYp8VbvqFSZbD1QtaILWCzsuDXYcGD5vBIGrxHUnVOQybgEmW/4BulXe0qNfJEuDS+fYH8U1qO76Ss7zBzH+fCiMeyJ2i+uddYzj6I1297y6kD7dGM61FZF/JdCvIfIqPcZ4iQZPg4d2l33WpO5oegDwrFRKxSN71mgS8g7P4SgXd1/mQGX6Zm37MhK+mVKJpHQ+8I5RPQYK8TbKkXYiq5Gw7BmH2Cx"
         - permanent:
-            name: "jck-equinix-containerized-ubuntu2004-aarch32-1"
-            nodeDescription: "Container host is equinix-ubuntu2004-aarch64-1"
+            name: "jck-osuosl-containerized-ubuntu2004-aarch32-1"
+            nodeDescription: "Container host is tck-osuosl-ubuntu2404-aarch64-2"
             labelString: "ci.role.test hw.arch.aarch32 sw.os.linux"
             remoteFS: "/home/jenkins"
             retentionStrategy: "always"
@@ -685,7 +688,7 @@ data:
                 javaPath: "/usr/bin/java"
                 jvmOptions: "-Xmx512m -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 credentialsId: "jenkins-jck-ssh"
-                host: "139.178.86.125"
+                host: "140.211.169.22"
                 port: 2222
                 sshHostKeyVerificationStrategy: "nonVerifyingKeyVerificationStrategy"
         - permanent:
@@ -702,8 +705,8 @@ data:
                 port: 2222
                 sshHostKeyVerificationStrategy: "nonVerifyingKeyVerificationStrategy"
         - permanent:
-            name: "jck-equinix-containerized-alpine315-arm64v8-1"
-            nodeDescription: "Container host is equinix-ubuntu2004-aarch64-1"
+            name: "jck-osuosl-containerized-alpine315-arm64v8-1"
+            nodeDescription: "Container host is tck-osuosl-ubuntu2404-aarch64-2"
             labelString: "ci.role.test hw.arch.arm64v8 hw.arch.aarch64 sw.os.alpine-linux"
             remoteFS: "/home/jenkins"
             retentionStrategy: "always"
@@ -711,7 +714,7 @@ data:
               ssh:
                 jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 credentialsId: "jenkins-jck-ssh"
-                host: "139.178.86.125"
+                host: "140.211.169.22"
                 port: 2224
                 sshHostKeyVerificationStrategy: "nonVerifyingKeyVerificationStrategy"
         - permanent:
@@ -732,7 +735,7 @@ data:
         - permanent:
             name: "win11-x64-4cpu-Of4shu"
             nodeDescription: "Windows 11, hosted on Azure, 4vCPU, 16GB RAM, burstable"
-            labelString: "sw.os.windows hw.arch.x86 ci.role.test hw.cpu.burstable"
+            labelString: "sw.os.windows hw.cpu.burstable ci.role.test.interactive hw.arch.x86"
             remoteFS: "c:/Users/jenkins"
             numExecutors: 1
             mode: EXCLUSIVE
@@ -745,22 +748,7 @@ data:
                   failIfWorkDirIsMissing: false
                   internalDir: "remoting"
         - permanent:
-            name: "win11-arm64-4cpu-uk4gcu"
-            nodeDescription: "Windows 11, hosted on Azure, 4vCPU, 16GB RAM, burstable"
-            labelString: "sw.os.windows hw.arch.arm64 hw.arch.aarch64 ci.role.test hw.cpu.burstable"
-            remoteFS: "c:/Users/jenkins"
-            numExecutors: 1
-            mode: EXCLUSIVE
-            retentionStrategy: "always"
-            launcher:
-              inbound:
-                webSocket: true
-                workDirSettings:
-                  disabled: false
-                  failIfWorkDirIsMissing: false
-                  internalDir: "remoting"
-        - permanent:
-            name: "win11-arm64-4cpu-Jfd4ds"
+            name: "win11-arm64-4cpu-uk4gcu-1"
             nodeDescription: "Windows 11, hosted on Azure, 4vCPU, 16GB RAM, burstable"
             labelString: "sw.os.windows hw.arch.arm64 hw.arch.aarch64 ci.role.test hw.cpu.burstable"
             remoteFS: "c:/Users/jenkins"
@@ -777,7 +765,7 @@ data:
         - permanent:
             name: "win11-arm64-4cpu-hG4rs"
             nodeDescription: "Windows 11, hosted on Azure, 4vCPU, 16GB RAM, burstable"
-            labelString: "sw.os.windows hw.arch.arm64 hw.arch.aarch64 ci.role.test hw.cpu.burstable"
+            labelString: "sw.os.windows hw.arch.arm64 hw.arch.aarch64 ci.role.test.interactive hw.cpu.burstable"
             remoteFS: "c:/Users/jenkins"
             numExecutors: 1
             mode: EXCLUSIVE
@@ -806,7 +794,7 @@ data:
                 jvmOptions: "-Xmx512m -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
-                    key: "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPVWsratBbWvRahSTuhRDHVp554yxsTePk6C51u+qJq95TAbFMcg+54IGjMYsK9atI7hLYDh1/WpKZwhKceo7LY="
+                    key: "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLCDvLwXH17FaPfhIiAWTJ39JvAmoBklpCqLWXJ725bFC1YjIbbH40NoVmMMJEDmBEW5wlojkJYsQdnoJvOstd0="
         - permanent:
             name: "jck-azure-containerized-alpine317-x64-1"
             nodeDescription: "Container host is jck-azure-ubuntu2204-x64-1"
@@ -823,7 +811,7 @@ data:
                   manuallyTrustedKeyVerificationStrategy:
                     requireInitialManualTrust: true
         - permanent:
-            name: "win11-x64-4cpu-5w0uue"
+            name: "win11-x64-4cpu-5w0uue-1"
             nodeDescription: "Windows 11, hosted on Azure, 4vCPU, 16GB RAM, non-burstable"
             labelString: "sw.os.windows ci.role.test hw.arch.x86"
             remoteFS: "c:/Users/jenkins"
@@ -905,7 +893,7 @@ data:
                 jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
-                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB5+4FN+1n3hGBoahfBq0xc0yYEZT22d5oTObjQnQlmU"
+                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKhpJp6Ahk7+GlDIyuHm0Ks4JewH914Sxvzxd/gwkg3L"
         - permanent:
             name: "jck-scaleway-ubuntu2404-riscv64-2"
             nodeDescription: "RiscV RV64GCV 4 cores 1,85 GHz"
@@ -923,7 +911,7 @@ data:
                 jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
-                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFiT96PJGr+0f9wSunhF2AoqARawYTbaL3BIwnJB65Hj"
+                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFUa/Rc79L5Q/2lzlzmiTb9mqtVG6peT3uYz7LqBjsx7"
         - permanent:
             name: "jck-scaleway-ubuntu2404-riscv64-3"
             nodeDescription: "RiscV RV64GCV 4 cores 1,85 GHz"
@@ -941,31 +929,43 @@ data:
                 jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
-                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJCwhR7dAioY+ugVaUv7zWbOaDJmj66mPJaqtrNFDF8r"
+                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEEfodMbfxudCuOAcH1plg2Yeiv5iFOew7kr0mm6yAFp"
         - permanent:
-            name: "jck-ubuntu-2204-solaris10"
-            nodeDescription: ""
-            labelString: "ci.role.test hw.arch.x86 sw.os.sunos"
-            remoteFS: "/export/home/jenkins"
+            name: "jck-scaleway-ubuntu2404-riscv64-4"
+            nodeDescription: "RiscV RV64GCV 4 cores 1,85 GHz"
+            labelString: "hw.arch.riscv64 hw.arch.riscv ci.role.test sw.os.linux"
+            remoteFS: '/home/jenkins'
             numExecutors: 1
             mode: EXCLUSIVE
             retentionStrategy: "always"
             launcher:
               ssh:
-                host: "172.178.96.199"
-                port: "2222"
+                host: "62.210.163.158"
+                port: "22"
                 credentialsId: "jenkins-jck-ssh"
-                javaPath: "/usr/lib/jvm/jdk11/bin/java"
-                jvmOptions: "-Xmx512m -XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
-                prefixStartSlaveCmd: "export LD_PRELOAD_64=/usr/lib/jvm/fallocate.so && export PATH=/usr/local/bin:$PATH &&"
+                javaPath: ""
+                jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
                 sshHostKeyVerificationStrategy:
                   manuallyProvidedKeyVerificationStrategy:
-                    key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDcVvntnPcGnjWCXtWauZnxrz/7u+3XA7/ItBbuAEgQvocrLfnBLF+rAyClIbzRnAZfSFQIUVdmxvKSrvXHyWtqDIPQpe+PWHkiwxM0tWHQSkEOP/thatBq3xXwweOVo6pzZWP3IiBDHbo24MZi8tMn7cqPZ2LorA7P0Dzs+vOvm8/GL9F/bs7Em4EJCWb63XVv5c3UmjagtgAbpm0vjgGzzEfVcAQOAD7BCHJNALC7PiV6jg68TKgc0oUGC7QJoILGcRUaE2Z7OdqLCeI/oUnsiuoMpc4nLr/nOAGLKdF6Lp1XqLu2Ij3hwMXoXLSKWgKYxLcC938GH7Nl3dNx+48x"
-            nodeProperties:
-              - envVars:
-                  env:
-                    - key: "PATH"
-                      value: "/usr/local/bin:/opt/csw/bin:/usr/bin:/bin:/usr/sbin"
+                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKmN/ccteZ03+ZDFRWosGFYLlgGuMV/tybxUnUDDDkEC"
+        - permanent:
+            name: "jck-scaleway-ubuntu2404-riscv64-5"
+            nodeDescription: "RiscV RV64GCV 4 cores 1,85 GHz"
+            labelString: "hw.arch.riscv64 hw.arch.riscv ci.role.test sw.os.linux"
+            remoteFS: '/home/jenkins'
+            numExecutors: 1
+            mode: EXCLUSIVE
+            retentionStrategy: "always"
+            launcher:
+              ssh:
+                host: "62.210.163.190"
+                port: "22"
+                credentialsId: "jenkins-jck-ssh"
+                javaPath: ""
+                jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
+                sshHostKeyVerificationStrategy:
+                  manuallyProvidedKeyVerificationStrategy:
+                    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOugFqQtC0lWk7h/VS6W0x7CVG5kXjGQ/+B+sdv9iD44"
     security:
       apiToken:
         creationOfLegacyTokenEnabled: false
@@ -995,6 +995,9 @@ data:
       globalJobDslSecurityConfiguration:
         useScriptSecurity: false
     appearance:
+      loginTheme:
+        header: "<p style=\"font-size: 110%\">Please use your <span style=\"font-weight: bold\">Eclipse.org-account email address</span> as the username!</p>"
+        useDefaultTheme: true
       simpleTheme:
         elements:
           - cssUrl:
@@ -1021,16 +1024,11 @@ data:
       buildDiscarders:
         configuredBuildDiscarders:
           - "jobBuildDiscarder"
-          - simpleBuildDiscarder:
+          - defaultBuildDiscarder:
               discarder:
                 logRotator:
                   artifactNumToKeepStr: "50"
                   numToKeepStr: "128"
-      diskUsageProjectActionFactory:
-        checkWorkspaceOnAgent: false
-        historyLength: 5
-        showGraph: false
-        timeoutWorkspace: 5
       sonarGlobalConfiguration:
         buildWrapperEnabled: true
         installations:
@@ -1045,14 +1043,13 @@ data:
             apiUrl: "https://api.github.com"
             credentialsId: "github-bot-token"
             manageHooks: false
-        hookSecretConfigs:
-          - credentialsId: "github-webhook-secret"
+        hookSecretConfigs: []
         hookUrl: "https://ci.eclipse.org/temurin-compliance/github-webhook/"
       scmGit:
         createAccountBasedOnEmail: true
         useExistingAccountWithSameEmail: true
       jobConfigHistory:
-        excludePattern: "queue\\.xml|nodeMonitors\\.xml|UpdateCenter\\.xml|global-build-stats|LockableResourcesManager\\.xml|MilestoneStep\\.xml|hudson.plugins.xvnc.Xvnc\\.xml"
+        excludePattern: "queue\\.xml|nodeMonitors\\.xml|UpdateCenter\\.xml|global-build-stats|LockableResourcesManager\\.xml|MilestoneStep\\.xml|cloudbees-disk-usage-simple\\.xml|hudson.plugins.xvnc.Xvnc\\.xml"
         maxDaysToKeepEntries: "60"
         maxEntriesPerPage: "12"
         maxHistoryEntries: "500"
@@ -1125,6 +1122,12 @@ data:
             home: "/opt/tools/java/openjdk/latest"
           - name: "openjdk-ea-latest"
             home: "/opt/tools/java/openjdk/ea-latest"
+          - name: "openjdk-jdk28-latest"
+            home: "/opt/tools/java/openjdk/jdk-28/latest"
+          - name: "openjdk-jdk27-latest"
+            home: "/opt/tools/java/openjdk/jdk-27/latest"
+          - name: "openjdk-jdk26-latest"
+            home: "/opt/tools/java/openjdk/jdk-26/latest"
           - name: "openjdk-jdk25-latest"
             home: "/opt/tools/java/openjdk/jdk-25/latest"
           - name: "openjdk-jdk24-latest"
@@ -1205,6 +1208,8 @@ data:
             home: "/opt/tools/java/adoptopenjdk/openj9-jdk-8/latest"
           - name: "temurin-latest"
             home: "/opt/tools/java/temurin/latest"
+          - name: "temurin-jdk25-latest"
+            home: "/opt/tools/java/temurin/jdk-25/latest"
           - name: "temurin-jdk24-latest"
             home: "/opt/tools/java/temurin/jdk-24/latest"
           - name: "temurin-jdk23-latest"
@@ -1235,6 +1240,14 @@ data:
             home: "/opt/tools/java/ibm/latest"
           - name: "semeru-latest"
             home: "/opt/tools/java/semeru/latest"
+          - name: "semeru-jdk25-latest"
+            home: "/opt/tools/java/semeru/jdk-25/latest"
+          - name: "semeru-jdk24-latest"
+            home: "/opt/tools/java/semeru/jdk-24/latest"
+          - name: "semeru-jdk23-latest"
+            home: "/opt/tools/java/semeru/jdk-23/latest"
+          - name: "semeru-jdk22-latest"
+            home: "/opt/tools/java/semeru/jdk-22/latest"
           - name: "semeru-jdk21-latest"
             home: "/opt/tools/java/semeru/jdk-21/latest"
           - name: "semeru-jdk20-latest"
@@ -1252,16 +1265,37 @@ data:
       ant:
         installations:
           - name: "apache-ant-latest"
-            home: ""
             properties:
               - installSource:
                   installers:
-                    - antFromApache:
-                        id: "1.10.15"
+                    - zip:
+                        subdir: "apache-ant-1.10.18"
+                        url: "https://download.eclipse.org/cbi/build-tools/apache-ant-1.10.18-bin.tar.gz"
       maven:
         installations:
+          - name: "maven-daemon"
+            properties:
+              - installSource:
+                  installers:
+                    - zip:
+                        subdir: "maven-mvnd-1.0.6-linux-amd64"
+                        url: "https://download.eclipse.org/cbi/build-tools/maven-mvnd-1.0.6-linux-amd64.tar.gz"
           - name: "apache-maven-latest"
             home: "/opt/tools/apache-maven/latest"
+          - name: "apache-maven-3-latest"
+            home: "/opt/tools/apache-maven/3-latest"
+          - name: "apache-maven-4-latest"
+            home: "/opt/tools/apache-maven/4-latest"
+          - name: "apache-maven-3.10.1"
+            home: "/opt/tools/apache-maven/3.10.1"
+          - name: "apache-maven-3.10.0"
+            home: "/opt/tools/apache-maven/3.10.0"
+          - name: "apache-maven-3.9.16"
+            home: "/opt/tools/apache-maven/3.9.16"
+          - name: "apache-maven-3.9.12"
+            home: "/opt/tools/apache-maven/3.9.12"
+          - name: "apache-maven-3.9.11"
+            home: "/opt/tools/apache-maven/3.9.11"
           - name: "apache-maven-3.9.9"
             home: "/opt/tools/apache-maven/3.9.9"
           - name: "apache-maven-3.9.6"
@@ -1276,28 +1310,6 @@ data:
             home: "/opt/tools/apache-maven/3.9.1"
           - name: "apache-maven-3.9.0"
             home: "/opt/tools/apache-maven/3.9.0"
-          - name: "apache-maven-3.8.6"
-            home: "/opt/tools/apache-maven/3.8.6"
-          - name: "apache-maven-3.8.5"
-            home: "/opt/tools/apache-maven/3.8.5"
-          - name: "apache-maven-3.8.4"
-            home: "/opt/tools/apache-maven/3.8.4"
-          - name: "apache-maven-3.8.3"
-            home: "/opt/tools/apache-maven/3.8.3"
-          - name: "apache-maven-3.8.2"
-            home: "/opt/tools/apache-maven/3.8.2"
-          - name: "apache-maven-3.8.1"
-            home: "/opt/tools/apache-maven/3.8.1"
-          - name: "apache-maven-3.6.3"
-            home: "/opt/tools/apache-maven/3.6.3"
-          - name: "apache-maven-3.6.0"
-            home: "/opt/tools/apache-maven/3.6.0"
-          - name: "apache-maven-3.5.4"
-            home: "/opt/tools/apache-maven/3.5.4"
-          - name: "apache-maven-3.3.9"
-            home: "/opt/tools/apache-maven/3.3.9"
-          - name: "apache-maven-3.2.5"
-            home: "/opt/tools/apache-maven/3.2.5"
       git:
         installations:
           - name: "Default"

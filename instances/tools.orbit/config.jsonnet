@@ -3,8 +3,14 @@
     fullName: "tools.orbit",
     displayName: "Eclipse Orbit"
   },
-  seLinuxLevel: "s0:c50,c25",
+  jenkins+: {
+    plugins+: [
+      "copyartifact", // https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/7466
+      "oidc-provider", // https://gitlab.eclipse.org/eclipsefdn/infrazilla/-/work_items/2633
+    ],
+  },
   storage: {
-    storageClassName: "managed-nfs-storage-bambam-retain-policy",
-  }
+    storageClassName: "cephfs-new-retain",
+  },
+  seLinuxLevel: "s0:c50,c25",
 }

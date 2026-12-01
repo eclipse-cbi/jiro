@@ -5,12 +5,15 @@
     resourcePacks: 5,
   },
   jenkins+: {
-    version: "2.504.1",
+    version: "2.580.2",
     staticAgentCount: 3,
     plugins+: [
       "basic-branch-build-strategies",
+      "build-with-parameters",
       "cloudbees-jenkins-advisor",
       "cloudbees-disk-usage-simple",
+      "copyartifact", // https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/7466
+      "declarative-pipeline-migration-assistant",
       "docker-workflow",
       "embeddable-build-status",
       "favorite",
@@ -23,21 +26,19 @@
       "mask-passwords",
       "metrics",
       "minio",
-      "nexus-jenkins-plugin",
       "pubsub-light",
+      "secret-guard",
       "slack",
       "sse-gateway",
+      "thinBackup",
       "trilead-api",
     ],
   },
   gradle+: {
     generate: true,
   },
-  develocity+: {
-    generate: true,
+  storage: {
+    storageClassName: "cephfs-new-retain",
   },
   seLinuxLevel: "s0:c27,c9",
-  storage: {
-    storageClassName: "managed-nfs-storage-bambam-retain-policy",
-  }
 }

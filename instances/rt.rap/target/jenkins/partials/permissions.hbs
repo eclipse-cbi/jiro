@@ -3,8 +3,15 @@
     permissions:
       - Overall/Administer
 - group:
+    name: authenticated
+    permissions:
+      - Overall/Read
+      - Job/Read
+- group:
     name: common
     permissions:
+      - Overall/Read
+      - Job/Read
       - Job/ExtendedRead
 - group:
     name: rt.rap
@@ -28,8 +35,3 @@
       - View/Create
       - View/Delete
       - View/Read
-- user:
-    name: anonymous
-    permissions:
-      - Overall/Read
-      - Job/Read

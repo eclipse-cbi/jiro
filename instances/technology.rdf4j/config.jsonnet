@@ -6,7 +6,11 @@
   jenkins+: {
     plugins+: [
       "dashboard-view",
+      "nodejs",
     ],
+  },
+  storage: {
+    storageClassName: "cephfs-new-retain",
   },
   seLinuxLevel: "s0:c52,c19",
 }

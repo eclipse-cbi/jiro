@@ -3,8 +3,15 @@
     permissions:
       - Overall/Administer
 - group:
+    name: authenticated
+    permissions:
+      - Overall/Read
+      - Job/Read
+- group:
     name: common
     permissions:
+      - Overall/Read
+      - Job/Read
       - Job/ExtendedRead
 - group:
     name: ee4j.jta
@@ -29,7 +36,7 @@
       - View/Delete
       - View/Read
 - user:
-    name: anonymous
+    name: aidentzhang@gmail.com
     permissions:
       - Overall/Read
       - Job/Read

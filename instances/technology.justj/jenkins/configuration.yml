@@ -39,18 +39,18 @@ jenkins:
             failIfWorkDirIsMissing: false
             internalDir: "remoting"
   - permanent:
-      labelString: "macos macos-11 arm64"
+      labelString: "macos macos-15 arm64"
       launcher:
         ssh:
-          credentialsId: "w8qlf-macos11-arm64-bot-ssh"
+          credentialsId: "w8qlf-macos15-arm64-bot-ssh"
           host: "208.52.170.174"
           jvmOptions: "-Xmx256m"
           port: 22
           sshHostKeyVerificationStrategy:
             manuallyProvidedKeyVerificationStrategy:
-              key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC6+qT5aiFFqU70gw+d9+ZJN3oF/9yWStUtJfFIqboLDMWv/+L+1a8nOaobwT8U867Vwwwo0IvErq4eL+5IUXiNBdEu501WL82pfVMU3C509dRpkNqAT9Ymu3cLiPWhJ6BM9r5cCyaGIWYwsNTmvkLO2WRSt20b3TaQxhzyEewuI97OpoZPQCo2EIJqaOjnlynmbyhJjkJ98B10BCcaUbtKjyEhKXv2OmqpGf61or+mfmBEfOrW2HrE3mbE/ZRgPqb5nT/q6C7ObhVA/L0oGG+Gy1DSJnqSN2vy+kWsPAfGcI/1hh9xOS3wiJorEc3hvZYWH3PgyU5KwyRNAoB1LXVE/JyLtmcL36uwkLLcVROJtcVw6j3vSZgFFp7LiUEiYSVtwqwm74dlD/W7qO9pKEWQDltywk8NwqTTvhvSN9WXDMtSrRFfuRYJEVQquu5SHxTJLzQ2v/T+CRAD3WMKbTEILY+d7wOJrPNoxLbVQ+/joE96opoCI1BlgGchF3Q66hM="
+              key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXvIEybCccYsY3vELonbPKGZPx/stXQU/LuwLzAXWmr"
       mode: EXCLUSIVE
-      name: "w8qlf-macos11-arm64"
+      name: "w8qlf-macos15-arm64"
       remoteFS: "/Users/genie.justj/jenkins"
       retentionStrategy: "always"
   # https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/3050
@@ -70,7 +70,7 @@ jenkins:
       remoteFS: "/home/justj/build"
       retentionStrategy: "always"
   - permanent:
-      name: "riscv-build1"
+      name: "riscv-build3"
       nodeDescription: "4-core 8Gb riscv machine hosted by EF"
       labelString: "hw.arch.riscv64 riscv64 swt.natives-gtk.linux.riscv64 native.builder-gtk.linux.riscv64"
       remoteFS: '/home/jenkins/agent'
@@ -79,7 +79,7 @@ jenkins:
       retentionStrategy: "always"
       launcher:
         ssh:
-          host: "172.30.206.102"
+          host: "62.210.163.101"
           port: "2023"
           credentialsId: "jenkins-riscv-ssh"
           prefixStartSlaveCmd: "ulimit -c 0 && "
@@ -87,7 +87,7 @@ jenkins:
           jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
           sshHostKeyVerificationStrategy:
             manuallyProvidedKeyVerificationStrategy:
-              key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHbLax/0+MYc9YKExW50sK2ulFdJBme6QqE7y/AcELzI"
+              key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJG9E2uspGY1szNEq6Cl0nR6Gpa+1NpixcQzGLV7b2CF"
   - permanent:
       labelString: "windows windows11 swt.natives-win32.win32.aarch64 native.builder-win32.win32.aarch64 aarch64 arm64"
       launcher:

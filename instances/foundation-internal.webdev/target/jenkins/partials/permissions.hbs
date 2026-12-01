@@ -3,8 +3,15 @@
     permissions:
       - Overall/Administer
 - group:
+    name: authenticated
+    permissions:
+      - Overall/Read
+      - Job/Read
+- group:
     name: common
     permissions:
+      - Overall/Read
+      - Job/Read
       - Job/ExtendedRead
 - group:
     name: foundation-internal.webdev
@@ -29,15 +36,14 @@
       - View/Delete
       - View/Read
 - user:
-    name: anonymous
+    name: ai-registry-trigger-bot@eclipse.org
     permissions:
       - Overall/Read
-      - Job/Discover
+      - Agent/Build
 - user:
-    name: anonymous
+    name: jhelming@eclipsesource.com
     permissions:
       - Overall/Read
-      - Job/Read
 - user:
     name: martin.lowe@eclipse-foundation.org
     permissions:

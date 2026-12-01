@@ -25,11 +25,13 @@
       - View/Delete
       - View/Read
 - group:
-    name: common
-    permissions:
-      - Job/ExtendedRead
-- user:
-    name: anonymous
+    name: authenticated
     permissions:
       - Overall/Read
       - Job/Read
+- group:
+    name: common
+    permissions:
+      - Overall/Read
+      - Job/Read
+      - Job/ExtendedRead

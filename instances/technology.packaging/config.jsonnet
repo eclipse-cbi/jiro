@@ -8,14 +8,16 @@ local permissionsTemplates = import '../../templates/permissions.libsonnet';
   jenkins+: {
     permissions+:
       // https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/2481
-      permissionsTemplates.user("ed.merks@gmail.com", ["Overall/Read", "Job/Build", "Job/Read", "Job/ExtendedRead", "Job/Cancel", "Agent/Build"]),
+      permissionsTemplates.user("ed.merks@gmail.com", ["Overall/Read", "Job/Build", "Job/Read", "Job/ExtendedRead", "Job/Cancel", "Agent/Build"]) +
+      permissionsTemplates.user("packaging-trigger-bot@eclipse.org", ["Overall/Read", "Job/Read", "Job/Build", "Agent/Build"]), // https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/6174
     plugins+: [
       "urltrigger",
+      "Parameterized-Remote-Trigger",
       "pipeline-graph-view",
     ]
   },
-  seLinuxLevel: "s0:c51,c0",
   storage: {
-    storageClassName: "managed-nfs-storage-bambam-retain-policy",
-  }
+    storageClassName: "cephfs-new-retain",
+  },
+  seLinuxLevel: "s0:c51,c0",
 }

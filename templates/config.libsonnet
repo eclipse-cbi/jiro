@@ -36,13 +36,13 @@ local clouds = import "clouds.libsonnet";
       permissions.committerPermissionsList + if std.member($.jenkins.plugins, "gerrit-trigger") then ["Gerrit/ManualTrigger", "Gerrit/Retrigger",] else [])
       + permissions_extra.additionalPermissions($.project.fullName),
   },
-  jiroMaster: if ($.jenkins.version == "latest") then jiroMasters.controllers[jiroMasters.latest] else jiroMasters.controllers[$.jenkins.version],
+  jiroMaster: if ($.jenkins.version == "latest") then jiroMasters.controllers[jiroMasters.latest] else jiroMasters.controllers[std.get($.jenkins, "id", $.jenkins.version)],
   docker: {
     master: {
       registry: $.jiroMaster.docker.registry,
       repository: "eclipsecbijenkins",
       image: $.project.fullName,
-      tag: $.jiroMaster.version,
+      tag: $.jiroMaster.id,
       dockerfile: |||
         FROM %(from)s
 
@@ -139,22 +139,35 @@ local clouds = import "clouds.libsonnet";
         servers: {
           "repo.eclipse.org": {
             username: {
-              pass: "nexus/username",
+              sm: {
+                key: "token-username",
+                path: $.project.fullName + "/repo.eclipse.org",
+              },
             },
             password: {
-              pass: "nexus/password",
-            },
-          },
-          ossrh: {
-            nexusProUrl: if std.startsWith($.project.fullName, "ee4j") then "https://jakarta.oss.sonatype.org" else "https://oss.sonatype.org",
-            username: {
-              pass: "bots/" + $.project.fullName + "/oss.sonatype.org/username",
-            },
-            password: {
-              pass: "bots/" + $.project.fullName + "/oss.sonatype.org/password",
+              sm: {
+                key: "token-password",
+                path: $.project.fullName + "/repo.eclipse.org",
+              },
             },
           },
           central: {
+            username: {
+              pass: "bots/" + $.project.fullName + "/central.sonatype.org/token-username",
+            },
+            password: {
+              pass: "bots/" + $.project.fullName + "/central.sonatype.org/token-password",
+            },
+          },
+          [if std.objectHas($.project, "centralTesting") && $.project.centralTesting then "central.testing"]: {
+            username: {
+              pass: "bots/" + $.project.fullName + "/central.sonatype.org/token-username",
+            },
+            password: {
+              pass: "bots/" + $.project.fullName + "/central.sonatype.org/token-password",
+            },
+          },
+          "central.staging": {
             username: {
               pass: "bots/" + $.project.fullName + "/central.sonatype.org/token-username",
             },
@@ -171,8 +184,28 @@ local clouds = import "clouds.libsonnet";
         mirrors: {
           "eclipse.maven.central.mirror": {
             name: "Eclipse Central Proxy",
-            url: "https://repo.eclipse.org/content/repositories/maven_central/",
+            url: "https://repo.eclipse.org/repository/maven-central/",
             mirrorOf: "central",
+          },
+        },
+        profiles: {
+          [if std.objectHas($.project, "centralTesting") && $.project.centralTesting then "central.testing"]: {
+            repositories: {
+              "central.testing": {
+                name: "Central Testing Repository",
+                url: "https://central.sonatype.com/api/v1/publisher/deployments/download",
+              },
+              "central.proxy": {
+                name: "Central Proxy Releases and Snapshots",
+                url: "https://repo.eclipse.org/repository/maven-central/",
+                releases : {
+                  enabled: true,
+                },
+                snapshots : {
+                  enabled: true,    
+                }
+              },
+            },
           },
         },
       },

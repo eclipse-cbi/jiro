@@ -19,8 +19,8 @@
 {
   projectPermissions(unixGroupName, projectGroupPermissionsList): [
     {
-      user: {
-        name: "anonymous",
+      group: {
+        name: "authenticated",
         permissions: [
           "Overall/Read",
           "Job/Read"
@@ -31,6 +31,8 @@
       group: {
         name: "common",
         permissions: [
+          "Overall/Read",
+          "Job/Read",
           "Job/ExtendedRead"
         ]
       }

@@ -11,8 +11,9 @@
       "git-forensics",
     ],
   },
-  seLinuxLevel: "s0:c43,c37",
   storage: {
-    storageClassName: "managed-nfs-storage-bambam-retain-policy",
-  }
+    quota:"100Gi",
+    storageClassName: "cephfs-new-retain",
+  },
+  seLinuxLevel: "s0:c43,c37",
 }

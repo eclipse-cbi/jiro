@@ -1,0 +1,24 @@
+{
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "kind": "RoleBinding",
+   "metadata": {
+      "labels": {
+         "org.eclipse.cbi.jiro/project.fullName": "ee4j.jnosql",
+         "org.eclipse.cbi.jiro/project.shortname": "jnosql"
+      },
+      "name": "jnosql",
+      "namespace": "jnosql"
+   },
+   "roleRef": {
+      "kind": "Role",
+      "name": "jenkins-master-owner",
+      "namespace": "jnosql"
+   },
+   "subjects": [
+      {
+         "kind": "ServiceAccount",
+         "name": "jnosql",
+         "namespace": "jnosql"
+      }
+   ]
+}

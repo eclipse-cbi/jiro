@@ -3,8 +3,15 @@
     permissions:
       - Overall/Administer
 - group:
+    name: authenticated
+    permissions:
+      - Overall/Read
+      - Job/Read
+- group:
     name: common
     permissions:
+      - Overall/Read
+      - Job/Read
       - Job/ExtendedRead
 - group:
     name: eclipse.platform
@@ -34,7 +41,7 @@
       - Agent/Connect
       - Agent/Disconnect
 - user:
-    name: anonymous
+    name: platform-releng-trigger-bot@eclipse.org
     permissions:
       - Overall/Read
       - Job/Read

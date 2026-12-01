@@ -3,6 +3,11 @@
     permissions:
       - Overall/Administer
 - group:
+    name: authenticated
+    permissions:
+      - Overall/Read
+      - Job/Read
+- group:
     name: automotive.mosaic
     permissions:
       - Agent/Build
@@ -27,9 +32,6 @@
 - group:
     name: common
     permissions:
-      - Job/ExtendedRead
-- user:
-    name: anonymous
-    permissions:
       - Overall/Read
       - Job/Read
+      - Job/ExtendedRead

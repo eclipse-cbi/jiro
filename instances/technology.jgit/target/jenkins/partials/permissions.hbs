@@ -3,8 +3,15 @@
     permissions:
       - Overall/Administer
 - group:
+    name: authenticated
+    permissions:
+      - Overall/Read
+      - Job/Read
+- group:
     name: common
     permissions:
+      - Overall/Read
+      - Job/Read
       - Job/ExtendedRead
 - group:
     name: technology.jgit
@@ -30,8 +37,3 @@
       - View/Read
       - Gerrit/ManualTrigger
       - Gerrit/Retrigger
-- user:
-    name: anonymous
-    permissions:
-      - Overall/Read
-      - Job/Read

@@ -1,4 +1,5 @@
 # GENERATED FILE - DO NOT EDIT
+docker-workflow
 gerrit-code-review
 git-forensics
 github-checks
@@ -6,3 +7,4 @@ job-dsl
 mail-watcher-plugin
 pipeline-graph-view
 pipeline-utility-steps
+text-finder

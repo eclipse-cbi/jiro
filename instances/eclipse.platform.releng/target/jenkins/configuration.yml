@@ -21,8 +21,15 @@ jenkins:
             permissions:
               - Overall/Administer
         - group:
+            name: authenticated
+            permissions:
+              - Overall/Read
+              - Job/Read
+        - group:
             name: common
             permissions:
+              - Overall/Read
+              - Job/Read
               - Job/ExtendedRead
         - group:
             name: eclipse.platform
@@ -52,7 +59,7 @@ jenkins:
               - Agent/Connect
               - Agent/Disconnect
         - user:
-            name: anonymous
+            name: platform-releng-trigger-bot@eclipse.org
             permissions:
               - Overall/Read
               - Job/Read
@@ -62,9 +69,7 @@ jenkins:
               - Agent/Connect
               - Agent/Disconnect
   markupFormatter: rawHtml
-  crumbIssuer:
-    standard:
-      excludeClientIPFromCrumb: false
+  crumbIssuer: "standard"
   securityRealm:
     ldap:
       configurations:
@@ -77,7 +82,7 @@ jenkins:
   clouds:
     - kubernetes:
         name: "kubernetes"
-        containerCapStr: "10"
+        containerCapStr: "12"
         jenkinsUrl: "http://jenkins-ui.releng.svc.cluster.local/releng"
         jenkinsTunnel: "jenkins-discovery.releng.svc.cluster.local:50000"
         garbageCollection:
@@ -91,7 +96,7 @@ jenkins:
             label: "basic basic-ubuntu"
             containers:
               - name: "jnlp"
-                image: docker.io/eclipsecbi/jiro-agent-basic-ubuntu:remoting-3283.v92c105e0f819
+                image: docker.io/eclipsecbi/jiro-agent-basic-ubuntu:remoting-3386.v353e57a_1b_ea_0
                 alwaysPullImage: true
                 livenessProbe:
                   failureThreshold: 0
@@ -135,12 +140,18 @@ jenkins:
               - emptyDirVolume:
                   memory: false
                   mountPath: "/home/jenkins/.m2/wrapper"
+              - emptyDirVolume:
+                  memory: false
+                  mountPath: "/home/jenkins/.m2/mvnd"
             workspaceVolume:
               emptyDirWorkspaceVolume:
                 memory: false
             yaml: |
               apiVersion: v1
               kind: Pod
+              metadata:
+                labels:
+                  logging.grafana.com/collect: "true"
               spec:
                 containers:
                 - name: jnlp
@@ -194,7 +205,7 @@ jenkins:
             label: "ubuntu-2204"
             containers:
               - name: "jnlp"
-                image: docker.io/eclipsecbi/jiro-agent-ubuntu-2204:remoting-3283.v92c105e0f819
+                image: docker.io/eclipsecbi/jiro-agent-ubuntu-2204:remoting-3386.v353e57a_1b_ea_0
                 alwaysPullImage: true
                 livenessProbe:
                   failureThreshold: 0
@@ -238,12 +249,18 @@ jenkins:
               - emptyDirVolume:
                   memory: false
                   mountPath: "/home/jenkins/.m2/wrapper"
+              - emptyDirVolume:
+                  memory: false
+                  mountPath: "/home/jenkins/.m2/mvnd"
             workspaceVolume:
               emptyDirWorkspaceVolume:
                 memory: false
             yaml: |
               apiVersion: v1
               kind: Pod
+              metadata:
+                labels:
+                  logging.grafana.com/collect: "true"
               spec:
                 containers:
                 - name: jnlp
@@ -297,7 +314,7 @@ jenkins:
             label: "ubuntu-latest ubuntu-2404 migration jipp-migration centos-7 centos-8 centos-latest"
             containers:
               - name: "jnlp"
-                image: docker.io/eclipsecbi/jiro-agent-ubuntu-2404:remoting-3283.v92c105e0f819
+                image: docker.io/eclipsecbi/jiro-agent-ubuntu-2404:remoting-3386.v353e57a_1b_ea_0
                 alwaysPullImage: true
                 livenessProbe:
                   failureThreshold: 0
@@ -341,12 +358,18 @@ jenkins:
               - emptyDirVolume:
                   memory: false
                   mountPath: "/home/jenkins/.m2/wrapper"
+              - emptyDirVolume:
+                  memory: false
+                  mountPath: "/home/jenkins/.m2/mvnd"
             workspaceVolume:
               emptyDirWorkspaceVolume:
                 memory: false
             yaml: |
               apiVersion: v1
               kind: Pod
+              metadata:
+                labels:
+                  logging.grafana.com/collect: "true"
               spec:
                 containers:
                 - name: jnlp
@@ -397,9 +420,9 @@ jenkins:
             yamlMergeStrategy: "merge"
   nodes:
     - permanent:
-        name: "b9h15-macos11-x86_64"
-        nodeDescription: "macOS 11 (Big Sur), no login session, hosted on MacStadium"
-        labelString: "macos macos-11 swt.natives-cocoa.macosx.x86_64 native.builder-cocoa.macosx.x86_64"
+        name: "b9h15-macos15-x86_64"
+        nodeDescription: "macOS 15 (Sequoia 15.7.4), no login session, hosted on MacStadium"
+        labelString: "macos macos-15 native.builder-cocoa.macosx.x86_64"
         remoteFS: '/Users/genie.releng/jenkins_agent/'
         numExecutors: 1
         mode: EXCLUSIVE
@@ -407,11 +430,11 @@ jenkins:
         launcher:
           ssh:
             credentialsId: "b9h15-macos11-x86_64-bot-ssh"
-            host: "208.52.161.179"
+            host: "207.254.22.142"
             port: 22
             sshHostKeyVerificationStrategy:
               manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDlxEHVKo8Mu6JEHdDOabGlbvZTQISBnCWWUXq2G/csOQwY2CimuzC3BX5ysdORTTnpMtq7Ck75cXMXr1h0mHszU7Pwx5ZPpTvNyWFFt9zMevlViGKy4OWSkq9W8qEL/JsZm1LGtP/lau+26XmE4gId1GAs2urTxbn923XSuFCbSEQAdPs11K8FRK4espEfXqmQ/w6BdiISwy3zB6/HKbOS462Qcar/1J9434nkTicH8bl5lGMfMFo57JsgrYcMFM5zB2GqHORHGsQ/88J/dsoTX1Bn+irZ6JMHx0HrkVJz1zXqDtfs8CH4q8PtFPFuSfEj2WZ7fGcRExqkiZ5mGfqrVsN5cV5vwXPE/EKFjxCgPvfUcmLHEYl00PhvyjScrP2XBJ1cFnHt44Ia0mM5zn69pxLWeuMdwfwk1mS+wAYvmwa0lGK61YupgOBiSyMV1KSYSnlcIyc1mRguZT6x3/qktzX7urJumuOskTnbAX5HdJnr7kWYmrBc4/Uyf8SXfes="
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIN8lhfEsrZ+AwaZapYpcfDHfa+LZCxIXIxaO3Gg6yL9"
         nodeProperties:
           - envVars:
               env:
@@ -423,7 +446,7 @@ jenkins:
     - permanent:
         name: "rs68g-win10"
         nodeDescription: "Windows 10 Pro, hosted on Azure"
-        labelString: "windows swt.natives-win32.win32.x86_64 native.builder-win32.win32.x86_64"
+        labelString: "windows native.builder-win32.win32.x86_64"
         remoteFS: 'C:\Users\genie.releng\ci\'
         numExecutors: 1
         mode: EXCLUSIVE
@@ -436,7 +459,7 @@ jenkins:
             javaPath: "\"C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.5.11-hotspot\\bin\\java.exe\""
             sshHostKeyVerificationStrategy:
               manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDAkHWAKiWv/T3uaCBj8RdbPR4BW3GBdb5Digq4lpwnFc5xCLCZ/Wke6GBEBlai+zJndjm5sNYgKAAGUOFvW1t0ZCFxgS+uZ+tu2eyDoGyCAvS+XzbzN4pEGf3x/2GJE2aWoesrdx/Uhc/8J3cZG04Fy1SsllW36j4e/20PnZaCtPRBuU/9ZlX4pUDKIUDV+7ejOTTViAzxV0IqUQagiKLv1rxgkRQRgy49+oszYbTFmO7Sqy8L20sSRpSjO0eym6CTpbdjJSm70ZjlJNFocwREmlISNtdPPzY56NWQKf6qpzTlw94zZGVV/0WNdapn3pWS3OLIttVB1C1f1nHBdwvmooFgFiTJzfWaqY9wZFy+jNDi8BHHauLYySIh2PT65XWltnnJcwPM/87nk0hESuBglq3580mGbqoqYmoYhVOsJgn0r0HOHoCsfrUkk9EbUzuUh4TmbR9d6c+zrXe/p6XW8MNNoD1FC+IpruUiEIK9sJ25LAdeXP0hupL9SbddlCc="
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGaRXhfwXtNtwsPs+hFTKVGs/o+EIQPFs3W1A+n5gIJc"
         nodeProperties:
           - envVars:
               env:
@@ -450,46 +473,11 @@ jenkins:
                   value: 'C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\Common7\Tools'
           - toolLocation:
               locations:
-                - home: 'C:\ProgramData\chocolatey\lib\maven\apache-maven-3.8.1\bin\mvn.cmd'
-                  key: "hudson.tasks.Maven$MavenInstallation$DescriptorImpl@apache-maven-latest"
-                - home: 'C:\ProgramData\chocolatey\bin\ant.bat'
-                  key: "hudson.tasks.Ant$AntInstallation$DescriptorImpl@apache-ant-1.9.6"
-                - home: 'C:\Program Files\AdoptOpenJDK\jdk-11.0.11.9-hotspot'
-                  key: "hudson.model.JDK$DescriptorImpl@openjdk-jdk11-latest"
                 - home: 'C:\Program Files\Git\bin\git'
                   key: "hudson.plugins.git.GitTool$DescriptorImpl@Default"
     - permanent:
-        name: "zyt5z-centos83"
-        nodeDescription: "Dedicated agent for performance tests, hosted on Azure"
-        labelString: "performance docker-build"
-        remoteFS: '/home/genie.releng/jenkins/'
-        numExecutors: 1
-        mode: EXCLUSIVE
-        retentionStrategy: "always"
-        launcher:
-          ssh:
-            host: "20.231.104.175"
-            port: "22"
-            credentialsId: "zyt5z-centos83-ssh"
-            javaPath: ""
-            sshHostKeyVerificationStrategy:
-              manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC6tfKfT8YiNcb3WQOO2t4AmMEGsq+IhxAo2ROEXYrcYDJNWiR7jI4drW1jlOICQKqN5EcvBmTAUegHWuUVE+EVAQm9HrqFtAkJ7bhCcAUTtoMqdYzIR6vQ0LKCMsw6KuGVqsZ2Ub2pkA7CCbJE0CEX5uQFRFd57ngn5+kOJ4TcM9x8N7dEXyIv0lgos9J9JEm/XAlLfsdPomi79KcAE4DTWPkMCgs91aTzTRylIb0iEeReTSljw0UyWdsZgwPEX3ISUM+dWA0nl4W/lyeiEjD8r8EWx8h7POZXlMyYuwysbatrU8hfUlGoLKEKLuzozMfJCgW/v7gITU8J5pXCs4hV1lynM1G0avGnNWBrdeX+PW8abKK015/OZ+28Lt9+ig+BQtIF0S3AcUzzDPTjz1CpO0pq1dh2A2ed5RwHSg18CGzU17s4rnbBsNqZyB34NoUMEb0Lfs2ozucfXsasIhbtTqoo08LopcHagYx0VOHrYv3PPjOEemROmMPiU2xc1i8="
-        nodeProperties:
-          - toolLocation:
-              locations:
-                - home: '/usr/bin/ant'
-                  key: "hudson.tasks.Ant$AntInstallation$DescriptorImpl@apache-ant-1.9.6"
-                - home: '/usr/bin/mvn'
-                  key: "hudson.tasks.Maven$MavenInstallation$DescriptorImpl@apache-maven-latest"
-                - home: '/usr/bin/java'
-                  key: "hudson.model.JDK$DescriptorImpl@openjdk-latest"
-          - watcher:
-              offlineAddresses: "releng@eclipse.org"
-              onlineAddresses: "releng@eclipse.org"
-    - permanent:
         name: "ppcle-buildTest"
-        labelString: "ppctest ppcbuild swt.natives-gtk.linux.ppc64le native.builder-gtk.linux.ppc64le"
+        labelString: "ppctest ppcbuild native.builder-gtk.linux.ppc64le"
         remoteFS: "/home/swtbuild/build/"
         numExecutors: 1
         mode: EXCLUSIVE
@@ -517,7 +505,7 @@ jenkins:
               internalDir: "remoting"
     - permanent:
         name: "centos-aarch64-1"
-        labelString: "aarch64 arm64 swt.natives-gtk.linux.aarch64 native.builder-gtk.linux.aarch64"
+        labelString: "aarch64 arm64 native.builder-gtk.linux.aarch64"
         nodeDescription: "Agent provided by the project"
         remoteFS: "/home/swtbuild/build/"
         numExecutors: 1
@@ -532,7 +520,7 @@ jenkins:
               internalDir: "remoting"
     - permanent:
         name: "centos-aarch64-2"
-        labelString: "aarch64 arm64 swt.natives-gtk.linux.aarch64 native.builder-gtk.linux.aarch64"
+        labelString: "aarch64 arm64 native.builder-gtk.linux.aarch64"
         nodeDescription: "Agent provided by the project"
         remoteFS: "/home/swtbuild/build/"
         numExecutors: 1
@@ -547,7 +535,7 @@ jenkins:
               internalDir: "remoting"
     - permanent:
         name: "centos-aarch64-3"
-        labelString: "aarch64 arm64 swt.natives-gtk.linux.aarch64 native.builder-gtk.linux.aarch64"
+        labelString: "aarch64 arm64 native.builder-gtk.linux.aarch64"
         nodeDescription: "Agent provided by the project"
         remoteFS: "/home/swtbuild/build/"
         numExecutors: 1
@@ -562,7 +550,7 @@ jenkins:
               internalDir: "remoting"
     - permanent:
         name: "centos-aarch64-4"
-        labelString: "aarch64 arm64 swt.natives-gtk.linux.aarch64 native.builder-gtk.linux.aarch64"
+        labelString: "aarch64 arm64 native.builder-gtk.linux.aarch64"
         nodeDescription: "Agent provided by the project"
         remoteFS: "/home/swtbuild/build/"
         numExecutors: 1
@@ -576,25 +564,18 @@ jenkins:
               failIfWorkDirIsMissing: false
               internalDir: "remoting"
     - permanent:
-        name: "nc1ht-macos11-arm64"
-        labelString: "macos macos11 swt.natives-cocoa.macosx.aarch64 native.builder-cocoa.macosx.aarch64"
-        nodeDescription: "macOS Ventura 13.0.1"
+        name: "nc1ht-macos26-arm64"
+        labelString: "macos macos26 native.builder-cocoa.macosx.aarch64"
+        nodeDescription: "macOS Tahoe 26.4"
         launcher:
           ssh:
-            credentialsId: "nc1ht-macos11-arm64-bot-ssh"
-            host: "208.52.190.236"
+            credentialsId: "nc1ht-macos26-arm64-bot-ssh"
+            host: "207.254.22.187"
             port: 22
             sshHostKeyVerificationStrategy:
               manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM2EUBUJSBAIzhw5Vc1B/nIwWNWix+4Co8xtYGOJjEPP"
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPaIdp/tTv6IoYndVtfaT63awO11QEd82vw/ze5gihXs"
         mode: EXCLUSIVE
-        nodeProperties:
-          - toolLocation:
-              locations:
-                - home: "/usr/local/openjdk-17/Contents/Home/bin"
-                  key: "hudson.model.JDK$DescriptorImpl@openjdk-jdk17-latest"
-                - home: "/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home/bin"
-                  key: "hudson.model.JDK$DescriptorImpl@adoptopenjdk-hotspot-jdk11-latest"
         remoteFS: "/Users/genie.releng/"
         retentionStrategy: "always"
     - permanent:
@@ -615,14 +596,12 @@ jenkins:
               onlineAddresses: "releng@eclipse.org"
           - toolLocation:
               locations:
-                - home: "C:\\ProgramData\\chocolatey\\lib\\ant\\tools\\apache-ant-1.10.13"
-                  key: "hudson.tasks.Ant$AntInstallation$DescriptorImpl@apache-ant-latest"
                 - home: 'C:\Program Files\Git\bin\git'
                   key: "hudson.plugins.git.GitTool$DescriptorImpl@Default"
         remoteFS: "C:\\Users\\genie.releng\\"
         retentionStrategy: "always"
     - permanent:
-        labelString: "windows windows11 swt.natives-win32.win32.aarch64 native.builder-win32.win32.aarch64"
+        labelString: "windows windows11 native.builder-win32.win32.aarch64"
         launcher:
           inbound:
             webSocket: true
@@ -644,16 +623,16 @@ jenkins:
                 - home: "C:\\Program Files\\Git\\bin\\git"
                   key: "hudson.plugins.git.GitTool$DescriptorImpl@Default"
     - permanent:
-        name: "riscv-build1"
-        nodeDescription: "4-core 8Gb riscv machine hosted by EF"
-        labelString: "hw.arch.riscv64 riscv64 swt.natives-gtk.linux.riscv64 native.builder-gtk.linux.riscv64"
+        name: "riscv-build3"
+        nodeDescription: "Scaleway hosted https://labs.scaleway.com/en/em-rv1/"
+        labelString: "riscv64 native.builder-gtk.linux.riscv64"
         remoteFS: '/home/jenkins'
         numExecutors: 1
         mode: EXCLUSIVE
         retentionStrategy: "always"
         launcher:
           ssh:
-            host: "172.30.206.102"
+            host: "62.210.163.101"
             port: "2022"
             credentialsId: "jenkins-riscv-ssh"
             prefixStartSlaveCmd: "ulimit -c 0 && "
@@ -661,7 +640,7 @@ jenkins:
             jvmOptions: "-XX:-HeapDumpOnOutOfMemoryError -XX:-CreateCoredumpOnCrash"
             sshHostKeyVerificationStrategy:
               manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHbLax/0+MYc9YKExW50sK2ulFdJBme6QqE7y/AcELzI"
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJG9E2uspGY1szNEq6Cl0nR6Gpa+1NpixcQzGLV7b2CF"
 security:
   apiToken:
     creationOfLegacyTokenEnabled: false
@@ -689,6 +668,9 @@ security:
           [git.eclipse.org]:29418 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA8+KrFs55Aw6ATeoTxSIQOLiYBDALPZ4qN02mvB49a2
           [eclipse.gerrithub.io]:29418 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC1wudLWtuNHlf5/nz2eewG8B+iVWfuuQcu9eXj3aC8B
 appearance:
+  loginTheme:
+    header: "<p style=\"font-size: 110%\">Please use your <span style=\"font-weight: bold\">Eclipse.org-account email address</span> as the username!</p>"
+    useDefaultTheme: true
   simpleTheme:
     elements:
       - cssUrl:
@@ -715,16 +697,16 @@ unclassified:
   buildDiscarders:
     configuredBuildDiscarders:
       - "jobBuildDiscarder"
-      - simpleBuildDiscarder:
+      - defaultBuildDiscarder:
           discarder:
             logRotator:
               artifactNumToKeepStr: "5"
               numToKeepStr: "128"
-  diskUsageProjectActionFactory:
-    checkWorkspaceOnAgent: false
-    historyLength: 5
-    showGraph: false
-    timeoutWorkspace: 5
+              #  diskUsageProjectActionFactory:
+              #    checkWorkspaceOnAgent: false
+              #    historyLength: 5
+              #    showGraph: false
+              #    timeoutWorkspace: 5
   sonarGlobalConfiguration:
     buildWrapperEnabled: true
     installations:
@@ -739,14 +721,13 @@ unclassified:
         apiUrl: "https://api.github.com"
         credentialsId: "github-bot-token"
         manageHooks: false
-    hookSecretConfigs:
-      - credentialsId: "github-webhook-secret"
+    hookSecretConfigs: []
     hookUrl: "https://ci.eclipse.org/releng/github-webhook/"
   scmGit:
     createAccountBasedOnEmail: true
     useExistingAccountWithSameEmail: true
   jobConfigHistory:
-    excludePattern: "queue\\.xml|nodeMonitors\\.xml|UpdateCenter\\.xml|global-build-stats|LockableResourcesManager\\.xml|MilestoneStep\\.xml|hudson.plugins.xvnc.Xvnc\\.xml"
+    excludePattern: "queue\\.xml|nodeMonitors\\.xml|UpdateCenter\\.xml|global-build-stats|LockableResourcesManager\\.xml|MilestoneStep\\.xml|cloudbees-disk-usage-simple\\.xml|hudson.plugins.xvnc.Xvnc\\.xml"
     maxDaysToKeepEntries: "60"
     maxEntriesPerPage: "12"
     maxHistoryEntries: "500"
@@ -797,6 +778,12 @@ tool:
         home: "/opt/tools/java/openjdk/latest"
       - name: "openjdk-ea-latest"
         home: "/opt/tools/java/openjdk/ea-latest"
+      - name: "openjdk-jdk28-latest"
+        home: "/opt/tools/java/openjdk/jdk-28/latest"
+      - name: "openjdk-jdk27-latest"
+        home: "/opt/tools/java/openjdk/jdk-27/latest"
+      - name: "openjdk-jdk26-latest"
+        home: "/opt/tools/java/openjdk/jdk-26/latest"
       - name: "openjdk-jdk25-latest"
         home: "/opt/tools/java/openjdk/jdk-25/latest"
       - name: "openjdk-jdk24-latest"
@@ -877,6 +864,10 @@ tool:
         home: "/opt/tools/java/adoptopenjdk/openj9-jdk-8/latest"
       - name: "temurin-latest"
         home: "/opt/tools/java/temurin/latest"
+      - name: "temurin-jdk25-latest"
+        home: "/opt/tools/java/temurin/jdk-25/latest"
+      - name: "temurin-jdk24-latest"
+        home: "/opt/tools/java/temurin/jdk-24/latest"
       - name: "temurin-jdk23-latest"
         home: "/opt/tools/java/temurin/jdk-23/latest"
       - name: "temurin-jdk22-latest"
@@ -905,6 +896,14 @@ tool:
         home: "/opt/tools/java/ibm/latest"
       - name: "semeru-latest"
         home: "/opt/tools/java/semeru/latest"
+      - name: "semeru-jdk25-latest"
+        home: "/opt/tools/java/semeru/jdk-25/latest"
+      - name: "semeru-jdk24-latest"
+        home: "/opt/tools/java/semeru/jdk-24/latest"
+      - name: "semeru-jdk23-latest"
+        home: "/opt/tools/java/semeru/jdk-23/latest"
+      - name: "semeru-jdk22-latest"
+        home: "/opt/tools/java/semeru/jdk-22/latest"
       - name: "semeru-jdk21-latest"
         home: "/opt/tools/java/semeru/jdk-21/latest"
       - name: "semeru-jdk20-latest"
@@ -922,16 +921,35 @@ tool:
   ant:
     installations:
       - name: "apache-ant-latest"
-        home: ""
         properties:
           - installSource:
               installers:
-                - antFromApache:
-                    id: "1.10.15"
+                - zip:
+                    subdir: "apache-ant-1.10.18"
+                    url: "https://download.eclipse.org/cbi/build-tools/apache-ant-1.10.18-bin.tar.gz"
   maven:
     installations:
+      - name: "maven-daemon"
+        properties:
+          - installSource:
+              installers:
+                - zip:
+                    subdir: "maven-mvnd-1.0.6-linux-amd64"
+                    url: "https://download.eclipse.org/cbi/build-tools/maven-mvnd-1.0.6-linux-amd64.tar.gz"
       - name: "apache-maven-latest"
         home: "/opt/tools/apache-maven/latest"
+      - name: "apache-maven-3-latest"
+        home: "/opt/tools/apache-maven/3-latest"
+      - name: "apache-maven-4-latest"
+        home: "/opt/tools/apache-maven/4-latest"
+      - name: "apache-maven-3.10.0"
+        home: "/opt/tools/apache-maven/3.10.0"
+      - name: "apache-maven-3.9.16"
+        home: "/opt/tools/apache-maven/3.9.16"
+      - name: "apache-maven-3.9.12"
+        home: "/opt/tools/apache-maven/3.9.12"
+      - name: "apache-maven-3.9.11"
+        home: "/opt/tools/apache-maven/3.9.11"
       - name: "apache-maven-3.9.9"
         home: "/opt/tools/apache-maven/3.9.9"
       - name: "apache-maven-3.9.6"
@@ -946,28 +964,6 @@ tool:
         home: "/opt/tools/apache-maven/3.9.1"
       - name: "apache-maven-3.9.0"
         home: "/opt/tools/apache-maven/3.9.0"
-      - name: "apache-maven-3.8.6"
-        home: "/opt/tools/apache-maven/3.8.6"
-      - name: "apache-maven-3.8.5"
-        home: "/opt/tools/apache-maven/3.8.5"
-      - name: "apache-maven-3.8.4"
-        home: "/opt/tools/apache-maven/3.8.4"
-      - name: "apache-maven-3.8.3"
-        home: "/opt/tools/apache-maven/3.8.3"
-      - name: "apache-maven-3.8.2"
-        home: "/opt/tools/apache-maven/3.8.2"
-      - name: "apache-maven-3.8.1"
-        home: "/opt/tools/apache-maven/3.8.1"
-      - name: "apache-maven-3.6.3"
-        home: "/opt/tools/apache-maven/3.6.3"
-      - name: "apache-maven-3.6.0"
-        home: "/opt/tools/apache-maven/3.6.0"
-      - name: "apache-maven-3.5.4"
-        home: "/opt/tools/apache-maven/3.5.4"
-      - name: "apache-maven-3.3.9"
-        home: "/opt/tools/apache-maven/3.3.9"
-      - name: "apache-maven-3.2.5"
-        home: "/opt/tools/apache-maven/3.2.5"
   git:
     installations:
       - name: "Default"

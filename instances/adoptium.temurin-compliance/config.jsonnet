@@ -7,7 +7,6 @@ local permissionsTemplates = import '../../templates/permissions.libsonnet';
 
   },
   jenkins+: {
-    version: "2.462.3",
     staticAgentCount: 26,
     permissions:
       permissionsTemplates.group("admins", ["Overall/Administer"]) +
@@ -36,4 +35,9 @@ local permissionsTemplates = import '../../templates/permissions.libsonnet';
       "xunit",
     ],
   },
+  storage: {
+    quota:"200Gi",
+    storageClassName: "cephfs-new-retain",
+  },
+  seLinuxLevel: "s0:c55,c15",
 }
