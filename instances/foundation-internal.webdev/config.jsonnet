@@ -18,7 +18,10 @@ local permissionsTemplates = import '../../templates/permissions.libsonnet';
       // https://github.com/eclipsefdn-ai-registry/ai-registry-core/issues/41#issuecomment-4799184356
       permissionsTemplates.user("jhelming@eclipsesource.com", ["Overall/Read"]) +
       // https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/work_items/7692
-      permissionsTemplates.user("ai-registry-trigger-bot@eclipse.org", ["Overall/Read", "Agent/Build"])
+      permissionsTemplates.user("ai-registry-trigger-bot@eclipse.org", ["Overall/Read", "Agent/Build"]) +
+      // https://gitlab.eclipse.org/eclipsefdn/infrazilla/-/work_items/3319
+      permissionsTemplates.user("sgraband@eclipsesource.com", ["Overall/Read"]) +
+      permissionsTemplates.user("fmiftari@eclipsesource.com", ["Overall/Read"])
     ,
     plugins+: [
       "disable-failed-job",
