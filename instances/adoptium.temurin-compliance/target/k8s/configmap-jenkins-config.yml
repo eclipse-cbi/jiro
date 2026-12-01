@@ -389,6 +389,13 @@ data:
                         name: m2-dir
                 inheritYamlMergeStrategy: "true"
                 yamlMergeStrategy: "merge"
+      nodeMonitors:
+        - "architecture"
+        - diskSpace:
+            freeSpaceThreshold: "10GB"
+        - "swapSpace"
+        - tmpSpace:
+            freeSpaceThreshold: "1GB"
       nodes:
         - permanent:
             name: "jck-marist-ubuntu2204-s390x-1"

@@ -73,7 +73,7 @@ jakarta-xml-bind-api 4.0.9-19.v2b_a_5b_44d9a_1c
 javadoc 412.vfb_3b_0b_829063
 javax-activation-api 1.2.0-8
 jaxb 2.3.9-143.v5979df3304e6
-jdk-tool 83.v417146707a_3d
+jdk-tool 105.v6cc391d48d4c
 jersey2-api 2.48-180.ve47b_264f849b_
 jersey3-api 3.1.11-4.v77818819c2e1
 jira 3.23-e6d2843d355d
@@ -146,7 +146,7 @@ token-macro 477.vd4f0dc3cb_cf1
 trilead-api 2.284.v1974ea_324382
 variant 70.va_d9f17f859e0
 view-job-filters 408.vb_ca_5e798e5b_5
-warnings-ng 13.10429.v557de62a_a_844
+warnings-ng 13.10461.v563d8a_cf6a_f8
 woodstox-core-api 7.3.0-16.v017f30ed004c
 workflow-aggregator 608.v67378e9d3db_1
 workflow-api 1429.v7a_1b_efb_a_f7c5
