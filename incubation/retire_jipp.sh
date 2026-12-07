@@ -182,8 +182,8 @@ copy_backup_to_archive() {
 delete_project() {
   echo
   echo "Deleting project/namespace on the cluster..."
-  oc delete project "${SHORT_NAME}"
-  oc delete pv "tools-jiro-${SHORT_NAME}"
+  oc delete project "${SHORT_NAME}" || true
+  oc delete pv "tools-jiro-${SHORT_NAME}" || true
 
   echo
   echo "Deleting project in Jiro..."
