@@ -153,7 +153,7 @@ copy_backup_to_archive() {
 
   expect {
     -re \"$passwordPrompt\" {
-      send [exec pass $pw]\r
+      send \"$pw\r\"
     }
     #TODO: only works one time
     -re \"passphrase\" {
@@ -165,7 +165,7 @@ copy_backup_to_archive() {
   # su to root
   send \"su -\r\"
   interact -o -nobuffer -re \"$passwordPrompt\" return
-  send [exec pass $pwRoot]\r
+  send \"$pwRoot\r\"
   expect -re \"$serverRootPrompt\"
 
   # move file
