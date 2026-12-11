@@ -697,6 +697,8 @@ data:
             home: "/opt/tools/apache-maven/3-latest"
           - name: "apache-maven-4-latest"
             home: "/opt/tools/apache-maven/4-latest"
+          - name: "apache-maven-3.10.1"
+            home: "/opt/tools/apache-maven/3.10.1"
           - name: "apache-maven-3.10.0"
             home: "/opt/tools/apache-maven/3.10.0"
           - name: "apache-maven-3.9.16"
