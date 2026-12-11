@@ -400,9 +400,19 @@
                   "View/Read"
                ]
             }
+         },
+         {
+            "user": {
+               "name": "anonymous",
+               "permissions": [
+                  "Job/ViewStatus"
+               ]
+            }
          }
       ],
-      "plugins": [ ],
+      "plugins": [
+         "embeddable-build-status"
+      ],
       "pluginsForceUpgrade": true,
       "staticAgentCount": 0,
       "theme": "quicksilver",
@@ -422,8 +432,8 @@
       "id": "2.580.2",
       "key_fingerprint": "7198F4B714ABFC68",
       "plugin_manager": {
-         "jar": "https://github.com/jenkinsci/plugin-installation-manager-tool/releases/download/2.15.0/jenkins-plugin-manager-2.15.0.jar",
-         "version": "2.15.0"
+         "jar": "https://github.com/jenkinsci/plugin-installation-manager-tool/releases/download/2.16.0/jenkins-plugin-manager-2.16.0.jar",
+         "version": "2.16.0"
       },
       "pluginroot": "/var/cache/jenkins/plugins",
       "plugins": [
