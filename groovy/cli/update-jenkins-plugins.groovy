@@ -16,9 +16,6 @@ def plugins = jenkins.model.Jenkins.instance.pluginManager.activePlugins.findAll
   it -> it.getShortName()
 }
 
-// remove 'promoted-builds' plugin from list and don't update it
-plugins -= 'promoted-builds'
-
 // println "  Found ${plugins.size()} plugins that can be updated: ${plugins}"
 println "  Found ${plugins.size()} plugins that can be updated."
 long count = 0
