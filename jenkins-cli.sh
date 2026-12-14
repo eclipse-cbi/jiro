@@ -44,8 +44,8 @@ if [[ ! -f ${CLI_JAR} ]]; then
   curl -sfSL "${jenkinsUrl}/jnlpJars/jenkins-cli.jar" -o "${CLI_JAR}"
 fi
 
-jenkins_user="$("${SCRIPT_FOLDER}/../utils/local_config.sh" "jenkins_login.user")"
-jenkins_pw="$("${SCRIPT_FOLDER}/../utils/local_config.sh" "jenkins_login.pw")"
+jenkins_user="$("${SCRIPT_FOLDER}/utils/local_config.sh" "jenkins_login.user")"
+jenkins_pw="$("${SCRIPT_FOLDER}/utils/local_config.sh" "jenkins_login.pw")"
 
 java -jar "${CLI_JAR}" -webSocket -auth "${jenkins_user}:${jenkins_pw}" -s "${jenkinsUrl}" "${@:2}"
 
