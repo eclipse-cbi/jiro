@@ -380,7 +380,7 @@ jenkins:
             port: 22
             sshHostKeyVerificationStrategy:
               manuallyProvidedKeyVerificationStrategy:
-                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEr/4ngQLAxBVx6CP3Cm1RBTep1SSCMue7F0jRL+ZGbK"
+                key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIN8lhfEsrZ+AwaZapYpcfDHfa+LZCxIXIxaO3Gg6yL9"
             workDir: "/Users/genie.theia/jenkins_agent/cache"
         nodeProperties:
           - envVars:
@@ -720,6 +720,8 @@ tool:
         home: "/opt/tools/apache-maven/3-latest"
       - name: "apache-maven-4-latest"
         home: "/opt/tools/apache-maven/4-latest"
+      - name: "apache-maven-3.10.1"
+        home: "/opt/tools/apache-maven/3.10.1"
       - name: "apache-maven-3.10.0"
         home: "/opt/tools/apache-maven/3.10.0"
       - name: "apache-maven-3.9.16"
@@ -760,5 +762,5 @@ tool:
           - installSource:
               installers:
                 - nodeJSInstaller:
-                    id: "24.14.0"
+                    id: "24.22.3"
                     npmPackagesRefreshHours: 72
