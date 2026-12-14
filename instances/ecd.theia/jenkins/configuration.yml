@@ -66,5 +66,5 @@ tool:
       - installSource:
           installers:
           - nodeJSInstaller:
-              id: "24.14.0"
+              id: "24.22.3"
               npmPackagesRefreshHours: 72
