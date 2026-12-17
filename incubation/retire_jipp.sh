@@ -21,7 +21,15 @@ PROJECT_NAME="${1:-}"
 SHORT_NAME="${PROJECT_NAME##*.}"
 BACKUP_FILE_NAME="jenkins_backup-${PROJECT_NAME}.tar.gz"
 
+JIRO_ROOT_DIR="$("${SCRIPT_FOLDER}/../utils/local_config.sh" "jiro-root-dir")"
 CI_ADMIN_ROOT="${SCRIPT_FOLDER}/../../ci-admin"
+PROMETHEUS_FOLDER="${SCRIPT_FOLDER}/../../prometheus"
+
+CI_INSTANCE_URL="https://foundation.eclipse.org/ci/infra"
+CI_INSTANCE_ID="foundation-internal.infra"
+CI_ECLIPSE_ORG_JENKINS_JOB="ci-eclipse-org%20dashboard"
+
+JIRO_DEFAULT_BRANCH="master"
 
 #shellcheck disable=SC1091
 source "${CI_ADMIN_ROOT}/utils/common.sh"
@@ -195,7 +203,6 @@ delete_project() {
 #}
 
 commit_jiro_changes() {
-  local JIRO_DEFAULT_BRANCH="master"
   echo
   echo "Commiting jiro changes..."
   # TODO: make sure that the git index is empty
@@ -241,36 +248,44 @@ delete_pass_credentials() {
 }
 
 update_list_of_jipps() {
-  echo "Updating the list of JIPPs on ci.eclipse.org..."
-  local ci_dashboard_folder="${SCRIPT_FOLDER}/../../ci.eclipse.org-dashboard"
-  #check if ci.eclipse.org-dashboard repo is available
-  if [[ ! -d "${ci_dashboard_folder}" ]]; then
-    echo "ci.eclipse.org-dashboard git repo not found! It is expected to exist here: ${ci_dashboard_folder}"
-    echo "Clone the ci.eclipse.org-dashboard git repo and try again!"
-    #TODO: offer checkout
-    return
-  fi
-  pushd "${ci_dashboard_folder}" > /dev/null
-    ./build_site.sh
-    echo "TODO: Commit and push changes in ${ci_dashboard_folder}"
-    #git_commit_push "${ci_dashboard_folder}"
+  echo "Running ${CI_INSTANCE_URL}/job/${CI_ECLIPSE_ORG_JENKINS_JOB} to update the list of JIPPs on ci.eclipse.org... "
+  pushd "${JIRO_ROOT_DIR}" > /dev/null
+  echo "  - waiting for the build to finish"
+  ./jenkins-cli.sh "instance/${CI_INSTANCE_ID}" build "${CI_ECLIPSE_ORG_JENKINS_JOB}" -s
   popd > /dev/null
-  # double-check that the list was updated
+  echo
+  #TODO: double-check that the list was updated
 }
 
 update_prometheus_scrape_targets() {
-  local prometheus_folder="${SCRIPT_FOLDER}/../../prometheus"
   #check if prometheus repo is available
-  if [[ ! -d "${prometheus_folder}" ]]; then
-    echo "prometheus git repo not found! It is expected to exist here: ${prometheus_folder}"
+  if [[ ! -d "${PROMETHEUS_FOLDER}" ]]; then
+    echo "prometheus git repo not found! It is expected to exist here: ${PROMETHEUS_FOLDER}"
     echo "Clone the prometheus git repo and try again!"
     #TODO: offer checkout
     return
   fi
-  pushd "${prometheus_folder}" > /dev/null
+  pushd "${PROMETHEUS_FOLDER}" > /dev/null
     ./fix_jenkins_targets.sh
-    echo "TODO: Commit and push changes in ${prometheus_folder}"
-    #git_commit_push "${prometheus_folder}"
+
+    echo "Commiting Prometheus changes..."
+    # TODO: make sure that the git index is empty
+    # TODO: deal with case where files have already been added
+    git add "environments/prod/prometheus-values.yaml"
+    #TODO: diff index
+    if git diff --staged --exit-code > /dev/null; then
+      echo "INFO: Found no differences, skipping commit..."
+      return
+    else
+      #TODO: diff index
+      git diff --staged --compact-summary
+    fi
+    read -rsp $'Press enter to continue or CTRL-C to stop the script...\n'
+    echo
+    git commit -m "Remove ${SHORT_NAME} JIPP"
+    git log -1
+    read -rsp $'Press enter to continue or CTRL-C to stop the script...\n'
+    git push origin main
   popd > /dev/null
 }
 
