@@ -8,6 +8,7 @@
     plugins+: [
       "dashboard-view",
       "nodejs",
+      "oidc-provider", // https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/work_items/8199
       "zentimestamp",
     ],
   },
