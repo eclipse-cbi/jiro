@@ -29,8 +29,9 @@ if [[ ! -d "${instance}" ]]; then
   exit 1
 fi
 
-if [[ "${timeout_sec}" =~ ^?[0-9]+$ ]]; then
+if [[ ! "${timeout_sec}" =~ ^[0-9]+$ ]]; then
   echo "ERROR: timeout must be a valid integer"
+  exit 1
 fi
 
 stsName="$(jq -r '.kubernetes.master.stsName' "${instance}/target/config.json")"
